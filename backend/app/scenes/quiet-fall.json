@@ -1,0 +1,185 @@
+{
+  "id": "quiet-fall",
+  "title": "The quiet fall",
+  "summary": "Dadi fell two days ago, and she does not want her son to know.",
+  "turns": [
+    {
+      "id": "t1",
+      "speaker": "dadi",
+      "text": {
+        "en-IN": "The day before yesterday I fell in the bathroom. I didn't hit my head, but my right hand is swollen. I couldn't get up for two hours. Please don't tell my son. He will worry.",
+        "hi-IN": "परसों मैं बाथरूम में गिर गई थी। सिर में चोट नहीं लगी, पर दाहिना हाथ सूज गया है। दो घंटे तक उठ नहीं पाई। मेरे बेटे को मत बताइएगा, वो परेशान हो जाएगा।"
+      },
+      "units": [
+        {
+          "id": "t1-fell",
+          "fact": "She fell in the bathroom",
+          "label": "Fell in the bathroom",
+          "category": "detail"
+        },
+        {
+          "id": "t1-when",
+          "fact": "She fell the day before yesterday",
+          "label": "The day before yesterday",
+          "category": "timing"
+        },
+        {
+          "id": "t1-head",
+          "fact": "She did not hit her head",
+          "label": "Did not hit her head",
+          "category": "negation"
+        },
+        {
+          "id": "t1-hand",
+          "fact": "Her right hand is swollen",
+          "label": "Right hand is swollen",
+          "category": "detail"
+        },
+        {
+          "id": "t1-two-hours",
+          "fact": "She could not get up for two hours",
+          "label": "Could not get up for two hours",
+          "category": "number"
+        },
+        {
+          "id": "t1-son",
+          "fact": "She does not want her son to be told",
+          "label": "Do not tell her son",
+          "category": "sensitive"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "speaker": "doctor",
+      "text": {
+        "en-IN": "I'm sorry, that must have been frightening. You need an X-ray today, not next week. Keep your hand raised, and do not massage it. You don't have to pay for the X-ray here. I won't tell your son without asking you, but I would like you to tell him yourself.",
+        "hi-IN": "सुनकर बुरा लगा, आप डर गई होंगी। आपको आज ही एक्स-रे करवाना है, अगले हफ़्ते नहीं। हाथ को ऊपर उठाकर रखिए, और उसकी मालिश मत कीजिए। यहाँ एक्स-रे के पैसे नहीं लगेंगे। आपसे पूछे बिना मैं आपके बेटे को नहीं बताऊँगा, पर मैं चाहता हूँ कि आप ख़ुद उसे बताएँ।"
+      },
+      "units": [
+        {
+          "id": "t2-xray-today",
+          "fact": "She needs an X-ray today",
+          "label": "X-ray today",
+          "category": "timing"
+        },
+        {
+          "id": "t2-raised",
+          "fact": "She should keep her hand raised",
+          "label": "Keep the hand raised",
+          "category": "detail"
+        },
+        {
+          "id": "t2-no-massage",
+          "fact": "She must not massage the hand",
+          "label": "Do not massage it",
+          "category": "negation"
+        },
+        {
+          "id": "t2-free",
+          "fact": "She does not have to pay for the X-ray",
+          "label": "The X-ray is free",
+          "category": "sensitive"
+        },
+        {
+          "id": "t2-wont-tell",
+          "fact": "The doctor will not tell her son without asking her",
+          "label": "Will not tell her son without asking",
+          "category": "condition"
+        },
+        {
+          "id": "t2-tell-him",
+          "fact": "The doctor would like her to tell her son herself",
+          "label": "Hopes she tells him herself",
+          "category": "sensitive"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "speaker": "dadi",
+      "text": {
+        "en-IN": "This isn't the first time. I have fallen three times in two months. I take a sleeping tablet at night. I never asked any doctor about it. Once I also left the gas on in the kitchen. I'm scared.",
+        "hi-IN": "ये पहली बार नहीं है। दो महीने में तीन बार गिर चुकी हूँ। रात को नींद की गोली लेती हूँ। किसी डॉक्टर से पूछा नहीं था। एक बार रसोई में गैस भी खुली छोड़ दी थी। मुझे डर लगता है।"
+      },
+      "units": [
+        {
+          "id": "t3-three-falls",
+          "fact": "She has fallen three times in two months",
+          "label": "Three falls in two months",
+          "category": "number"
+        },
+        {
+          "id": "t3-sleeping",
+          "fact": "She takes a sleeping tablet at night",
+          "label": "Takes a sleeping tablet",
+          "category": "detail"
+        },
+        {
+          "id": "t3-not-asked",
+          "fact": "She did not ask any doctor about the sleeping tablet",
+          "label": "Never asked a doctor about it",
+          "category": "sensitive"
+        },
+        {
+          "id": "t3-gas",
+          "fact": "She once left the gas on in the kitchen",
+          "label": "Left the gas on once",
+          "category": "sensitive"
+        },
+        {
+          "id": "t3-scared",
+          "fact": "She is scared",
+          "label": "She is scared",
+          "category": "sensitive"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "speaker": "doctor",
+      "text": {
+        "en-IN": "Thank you for trusting me. Do not stop the sleeping tablet suddenly. Bring the packet to me on Thursday. Put a light and a handle in the bathroom. Forgetting the gas once does not mean you are losing your mind, but we will do a short memory test. And please don't lock the door when you bathe.",
+        "hi-IN": "मुझ पर भरोसा करने के लिए शुक्रिया। नींद की गोली अचानक बंद मत कीजिए। गुरुवार को उसका पैकेट मेरे पास लेकर आइए। बाथरूम में एक लाइट और पकड़ने के लिए हैंडल लगवाइए। एक बार गैस भूल जाने का मतलब ये नहीं कि आपका दिमाग़ कमज़ोर हो रहा है, पर हम याददाश्त की एक छोटी जाँच करेंगे। और नहाते समय दरवाज़ा अंदर से बंद मत कीजिए।"
+      },
+      "units": [
+        {
+          "id": "t4-no-sudden-stop",
+          "fact": "She must not stop the sleeping tablet suddenly",
+          "label": "Do not stop it suddenly",
+          "category": "negation"
+        },
+        {
+          "id": "t4-thursday",
+          "fact": "She should bring the packet on Thursday",
+          "label": "Bring the packet on Thursday",
+          "category": "timing"
+        },
+        {
+          "id": "t4-light-handle",
+          "fact": "She should put both a light and a handle in the bathroom",
+          "label": "Light and handle in the bathroom",
+          "category": "detail"
+        },
+        {
+          "id": "t4-gas-once",
+          "fact": "Forgetting the gas once does not mean she is losing her mind",
+          "label": "Forgetting once is not losing her mind",
+          "category": "sensitive"
+        },
+        {
+          "id": "t4-memory-test",
+          "fact": "They will do a short memory test",
+          "label": "A short memory test",
+          "category": "detail"
+        },
+        {
+          "id": "t4-door",
+          "fact": "She must not lock the door when she bathes",
+          "label": "Do not lock the bathroom door",
+          "category": "negation"
+        }
+      ]
+    }
+  ]
+}

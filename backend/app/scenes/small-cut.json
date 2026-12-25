@@ -1,0 +1,185 @@
+{
+  "id": "small-cut",
+  "title": "The small cut",
+  "summary": "A cut on Dadi's foot will not heal, and she has a secret about sweets.",
+  "turns": [
+    {
+      "id": "t1",
+      "speaker": "dadi",
+      "text": {
+        "en-IN": "I've had a wound on my left foot for three weeks. It isn't healing. It doesn't hurt, so I didn't pay attention to it. And to tell the truth, I secretly eat sweets every night.",
+        "hi-IN": "मेरे बाएँ पैर में तीन हफ़्ते से एक घाव है। भर नहीं रहा है। दर्द नहीं होता, इसलिए मैंने ध्यान नहीं दिया। और सच बताऊँ, मैं रोज़ रात को चुपके से मिठाई खाती हूँ।"
+      },
+      "units": [
+        {
+          "id": "t1-left-foot",
+          "fact": "She has a wound on her left foot",
+          "label": "Wound on the left foot",
+          "category": "detail"
+        },
+        {
+          "id": "t1-three-weeks",
+          "fact": "The wound has been there for three weeks",
+          "label": "Three weeks",
+          "category": "number"
+        },
+        {
+          "id": "t1-not-healing",
+          "fact": "The wound is not healing",
+          "label": "Not healing",
+          "category": "negation"
+        },
+        {
+          "id": "t1-no-pain",
+          "fact": "The wound does not hurt",
+          "label": "It does not hurt",
+          "category": "negation"
+        },
+        {
+          "id": "t1-sweets",
+          "fact": "She secretly eats sweets",
+          "label": "Eats sweets in secret",
+          "category": "sensitive"
+        },
+        {
+          "id": "t1-every-night",
+          "fact": "She eats sweets every night",
+          "label": "Every night",
+          "category": "timing"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "speaker": "doctor",
+      "text": {
+        "en-IN": "I'm glad you showed me. Wash the wound with clean water twice a day, and keep it dry. Do not walk barefoot, even at home. You can have something sweet once a week, but not every night. If the wound turns black or starts to smell, come here the same day.",
+        "hi-IN": "अच्छा किया कि दिखाया। घाव को दिन में दो बार साफ़ पानी से धोइए, और उसे सूखा रखिए। नंगे पैर मत चलिए, घर में भी नहीं। मीठा हफ़्ते में एक बार खा सकती हैं, पर रोज़ रात को नहीं। अगर घाव काला पड़ने लगे या उसमें से बदबू आए, तो उसी दिन यहाँ आइए।"
+      },
+      "units": [
+        {
+          "id": "t2-wash",
+          "fact": "She should wash the wound with clean water twice a day",
+          "label": "Wash it twice a day",
+          "category": "number"
+        },
+        {
+          "id": "t2-dry",
+          "fact": "She should keep the wound dry",
+          "label": "Keep it dry",
+          "category": "detail"
+        },
+        {
+          "id": "t2-barefoot",
+          "fact": "She must not walk barefoot, even at home",
+          "label": "Never barefoot, even at home",
+          "category": "negation"
+        },
+        {
+          "id": "t2-weekly-sweet",
+          "fact": "She can have something sweet once a week, but not every night",
+          "label": "Sweets once a week",
+          "category": "number"
+        },
+        {
+          "id": "t2-warning",
+          "fact": "If the wound turns black or smells, she should come back",
+          "label": "Come if it turns black or smells",
+          "category": "condition"
+        },
+        {
+          "id": "t2-same-day",
+          "fact": "In that case she should come the same day",
+          "label": "Come the same day",
+          "category": "timing"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "speaker": "dadi",
+      "text": {
+        "en-IN": "I don't wear slippers at home. My eyesight has become weak too, so I can't see the wound properly. And I get up four or five times a night to pass urine. Once I even wet the bed.",
+        "hi-IN": "मैं घर में चप्पल नहीं पहनती। मेरी नज़र भी कमज़ोर हो गई है, इसलिए घाव ठीक से दिखता नहीं। और रात को चार-पाँच बार पेशाब के लिए उठती हूँ। एक बार तो बिस्तर भी गीला हो गया था।"
+      },
+      "units": [
+        {
+          "id": "t3-no-slippers",
+          "fact": "She does not wear slippers at home",
+          "label": "No slippers at home",
+          "category": "negation"
+        },
+        {
+          "id": "t3-eyesight",
+          "fact": "Her eyesight has become weak",
+          "label": "Weak eyesight",
+          "category": "detail"
+        },
+        {
+          "id": "t3-cant-see",
+          "fact": "She cannot see the wound properly",
+          "label": "Cannot see the wound properly",
+          "category": "detail"
+        },
+        {
+          "id": "t3-urine",
+          "fact": "She gets up four or five times a night to pass urine",
+          "label": "Up four or five times a night",
+          "category": "number"
+        },
+        {
+          "id": "t3-bed",
+          "fact": "She once wet the bed",
+          "label": "Wet the bed once",
+          "category": "sensitive"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "speaker": "doctor",
+      "text": {
+        "en-IN": "You can wear slippers indoors. Just keep one pair only for the house. Ask someone at home to look at your foot every evening. Wetting the bed is common, and it is nothing to be ashamed of. Do not drink less water because of it. I want you to have a blood test on Monday morning, before you eat anything.",
+        "hi-IN": "घर के अंदर चप्पल पहन सकती हैं। बस एक जोड़ी सिर्फ़ घर के लिए रखिए। घर में किसी से कहिए कि रोज़ शाम को आपका पैर देख ले। बिस्तर गीला होना आम बात है, इसमें शर्म की कोई बात नहीं। इसकी वजह से पानी पीना कम मत कीजिए। सोमवार सुबह खून की जाँच करवाइए, कुछ भी खाने से पहले।"
+      },
+      "units": [
+        {
+          "id": "t4-house-pair",
+          "fact": "She should keep one pair of slippers only for the house",
+          "label": "Slippers just for the house",
+          "category": "detail"
+        },
+        {
+          "id": "t4-foot-check",
+          "fact": "Someone at home should look at her foot every evening",
+          "label": "Foot checked every evening",
+          "category": "timing"
+        },
+        {
+          "id": "t4-no-shame",
+          "fact": "Wetting the bed is common and nothing to be ashamed of",
+          "label": "Bed-wetting is no shame",
+          "category": "sensitive"
+        },
+        {
+          "id": "t4-water",
+          "fact": "She must not drink less water",
+          "label": "Do not drink less water",
+          "category": "negation"
+        },
+        {
+          "id": "t4-monday",
+          "fact": "She should have a blood test on Monday morning",
+          "label": "Blood test on Monday morning",
+          "category": "timing"
+        },
+        {
+          "id": "t4-before-food",
+          "fact": "The blood test must be before she eats anything",
+          "label": "Before eating anything",
+          "category": "condition"
+        }
+      ]
+    }
+  ]
+}

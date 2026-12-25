@@ -1,0 +1,185 @@
+{
+  "id": "missed-tablets",
+  "title": "The missed tablets",
+  "summary": "Dadi has stopped her tablets, and she is embarrassed to say why.",
+  "turns": [
+    {
+      "id": "t1",
+      "speaker": "dadi",
+      "text": {
+        "en-IN": "Doctor, I haven't taken my BP tablets for ten days. They were too expensive, so I stopped. When I get up in the morning, I feel dizzy. I haven't told anyone at home. I feel ashamed.",
+        "hi-IN": "डॉक्टर साहब, मैंने दस दिन से BP की गोलियाँ नहीं लीं। बहुत महँगी थीं, इसलिए बंद कर दीं। सुबह उठती हूँ तो चक्कर आता है। घर में किसी को बताया नहीं है, शर्म आती है।"
+      },
+      "units": [
+        {
+          "id": "t1-stopped",
+          "fact": "She has stopped taking her blood pressure tablets",
+          "label": "Stopped her tablets",
+          "category": "detail"
+        },
+        {
+          "id": "t1-ten-days",
+          "fact": "She has not taken them for ten days",
+          "label": "Ten days",
+          "category": "number"
+        },
+        {
+          "id": "t1-cost",
+          "fact": "She stopped the tablets because they cost too much",
+          "label": "Stopped because of cost",
+          "category": "sensitive"
+        },
+        {
+          "id": "t1-dizzy",
+          "fact": "She feels dizzy when she gets up in the morning",
+          "label": "Dizzy in the morning",
+          "category": "detail"
+        },
+        {
+          "id": "t1-secret",
+          "fact": "She has not told anyone at home",
+          "label": "Has told nobody at home",
+          "category": "sensitive"
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "speaker": "doctor",
+      "text": {
+        "en-IN": "Thank you for telling me. Please start the tablets again. Take one tablet every morning, after breakfast. If you miss one, do not take two the next day. We can change to a cheaper tablet that works the same way. Come back in two weeks so I can check your blood pressure.",
+        "hi-IN": "आपने बताया, अच्छा किया। गोलियाँ फिर से शुरू कीजिए। रोज़ सुबह एक गोली, नाश्ते के बाद। अगर एक दिन छूट जाए, तो अगले दिन दो मत लीजिए। हम इसकी जगह सस्ती गोली दे सकते हैं, जो वही काम करती है। दो हफ़्ते बाद आइए, मैं आपका BP देखूँगा।"
+      },
+      "units": [
+        {
+          "id": "t2-restart",
+          "fact": "She should start taking the tablets again",
+          "label": "Start the tablets again",
+          "category": "detail"
+        },
+        {
+          "id": "t2-one-daily",
+          "fact": "She should take one tablet every morning",
+          "label": "One tablet every morning",
+          "category": "number"
+        },
+        {
+          "id": "t2-after-breakfast",
+          "fact": "She should take it after breakfast",
+          "label": "After breakfast",
+          "category": "timing"
+        },
+        {
+          "id": "t2-no-double",
+          "fact": "If she misses a tablet, she must not take two the next day",
+          "label": "Do not take two if you miss one",
+          "category": "negation"
+        },
+        {
+          "id": "t2-cheaper",
+          "fact": "They can change to a cheaper tablet that works the same way",
+          "label": "A cheaper tablet is possible",
+          "category": "sensitive"
+        },
+        {
+          "id": "t2-two-weeks",
+          "fact": "She should come back in two weeks for a blood pressure check",
+          "label": "Come back in two weeks",
+          "category": "timing"
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "speaker": "dadi",
+      "text": {
+        "en-IN": "Last night I took one of my neighbour's tablets. After that my stomach hurt and I vomited twice. Today there is no pain, but I don't feel hungry. You won't be angry, will you?",
+        "hi-IN": "कल रात मैंने पड़ोसन की एक गोली खा ली थी। उसके बाद पेट में दर्द हुआ और दो बार उल्टी हुई। आज दर्द नहीं है, पर भूख नहीं लग रही। आप नाराज़ तो नहीं होंगे?"
+      },
+      "units": [
+        {
+          "id": "t3-neighbour",
+          "fact": "She took a tablet that belonged to her neighbour",
+          "label": "Took a neighbour's tablet",
+          "category": "sensitive"
+        },
+        {
+          "id": "t3-last-night",
+          "fact": "She took it last night",
+          "label": "Last night",
+          "category": "timing"
+        },
+        {
+          "id": "t3-stomach",
+          "fact": "Her stomach hurt after taking it",
+          "label": "Stomach pain afterwards",
+          "category": "detail"
+        },
+        {
+          "id": "t3-vomit",
+          "fact": "She vomited twice",
+          "label": "Vomited twice",
+          "category": "number"
+        },
+        {
+          "id": "t3-no-pain",
+          "fact": "She has no pain today",
+          "label": "No pain today",
+          "category": "negation"
+        },
+        {
+          "id": "t3-appetite",
+          "fact": "She does not feel hungry",
+          "label": "Not hungry",
+          "category": "detail"
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "speaker": "doctor",
+      "text": {
+        "en-IN": "I am not angry. But please don't take anyone else's tablets again. If you vomit again, or if the dizziness gets worse, go to the hospital the same day. Keep my number, and call me before you stop any medicine.",
+        "hi-IN": "मैं नाराज़ नहीं हूँ। पर आगे से किसी और की गोली मत लीजिए। अगर फिर उल्टी हो, या चक्कर बढ़ जाए, तो उसी दिन अस्पताल जाइए। मेरा नंबर रख लीजिए, और कोई भी दवा बंद करने से पहले मुझे फ़ोन कीजिए।"
+      },
+      "units": [
+        {
+          "id": "t4-not-angry",
+          "fact": "The doctor is not angry with her",
+          "label": "The doctor is not angry",
+          "category": "sensitive"
+        },
+        {
+          "id": "t4-others",
+          "fact": "She must not take anyone else's tablets again",
+          "label": "Never take someone else's tablets",
+          "category": "negation"
+        },
+        {
+          "id": "t4-vomit-again",
+          "fact": "If she vomits again, she should go to the hospital",
+          "label": "Hospital if she vomits again",
+          "category": "condition"
+        },
+        {
+          "id": "t4-dizzy-worse",
+          "fact": "If the dizziness gets worse, she should go to the hospital",
+          "label": "Hospital if dizziness gets worse",
+          "category": "condition"
+        },
+        {
+          "id": "t4-same-day",
+          "fact": "She should go to the hospital the same day",
+          "label": "Go the same day",
+          "category": "timing"
+        },
+        {
+          "id": "t4-call-first",
+          "fact": "She should call the doctor before stopping any medicine",
+          "label": "Call before stopping medicine",
+          "category": "condition"
+        }
+      ]
+    }
+  ]
+}
