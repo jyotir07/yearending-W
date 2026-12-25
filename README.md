@@ -12,13 +12,14 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 
 ## Updates
 
-### 26 December: it listens and answers back
+### 26 December: you can play it
 
+- The full practice loop runs in the browser: listen, speak, check what was heard, watch the facts cross, hear the reply, try again
 - Each fact is checked and marked as intact, changed, missing or unclear
 - The listener replies using only what you said. Tell Dadi "take two" and she says she will; correct it and she says she won't
 - Dadi also speaks Kannada, Tamil, Telugu, Bengali and Marathi. Native speakers haven't checked these lines yet
 
-Next: the web interface, and an accuracy test with real voices.
+Next: an accuracy test with real voices, and a public link.
 
 ### 25 December: Started
 
@@ -51,28 +52,28 @@ Measured on labelled Hindi-English interpretations with planted mistakes. We wro
 | Held-out written answers (102 facts) | 24 of 26 | 0 of 76 |
 | Synthetic speech (34 facts) | 12 of 13 | 2 of 21 |
 
-Both wrong flags came from misheard words, so the app will show you the transcript to correct before judging it. Real voices are not tested yet and will probably do worse. The cases and results are in [evals](evals).
+Both wrong flags came from misheard words, so the app shows you the transcript to correct before judging it. Real voices are not tested yet and will probably do worse. The cases and results are in [evals](evals).
 
 ## Run it
 
-You need Python 3.11 and a Sarvam API key.
+You need Python 3.11, Node 24 and a Sarvam API key.
 
 ```bash
 git clone https://github.com/jyotir07/yearending-W.git
 cd yearending-W
 cp .env.example .env        # then add your key to .env
+
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r backend/requirements.txt
-cd backend
-uvicorn app.main:app
+
+cd frontend && npm ci && npm run build
+cd ../backend && uvicorn app.main:app
 ```
 
-Then open:
-- http://localhost:8000/api/scenes/missed-tablets/turns/t1/audio to hear Dadi
-- http://localhost:8000/docs to try every route, including uploading a recording to `/api/transcribe`
+Open http://localhost:8000. Allow the microphone, or choose to type instead.
 
-The key stays on the server. Run the tests from `backend/` with `pytest`; they don't call Sarvam.
+The key stays on the server. To run the tests, which don't call Sarvam, use `pytest` in `backend/` and `npm test` in `frontend/`.
 
 ## Please note
 
