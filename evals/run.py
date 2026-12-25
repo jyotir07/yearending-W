@@ -3,6 +3,7 @@
 python evals/run.py tuning
 python evals/run.py held_out
 python evals/run.py audio      voices the held-out cases marked "audio" and transcribes them first
+python evals/run.py voice      transcribes your own recordings in recordings/, named as in voice_plan.json
 """
 
 import asyncio
@@ -19,12 +20,13 @@ import httpx
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app import judge as judge_module  # noqa: E402
+from app import judge as judge_module, sarvam  # noqa: E402
 from app.config import sarvam_api_key  # noqa: E402
 
 SCENES = ROOT / "backend" / "app" / "scenes"
 RESULTS = Path(__file__).parent / "results"
-SPLITS = ("tuning", "held_out", "audio")
+RECORDINGS = ROOT / "recordings"
+SPLITS = ("tuning", "held_out", "audio", "voice")
 LOST = ("changed", "missing")
 AUDIO_NOTE = "Synthetic Bulbul speech. It is cleaner than a real person, so real recordings will do worse."
 # A case makes up to four requests. Prism started returning 429 at about 110 requests/min on this account.
@@ -57,11 +59,24 @@ async def speak_and_transcribe(client: httpx.AsyncClient, text: str, lang: str) 
     return heard.json()["transcript"]
 
 
-async def run_case(client: httpx.AsyncClient, case: dict, turn: dict, audio: bool) -> dict:
+def recording_for(case: dict) -> Path | None:
+    return next(iter(sorted(RECORDINGS.glob(f"{case['id']}.*"))), None)
+
+
+async def transcribe_recording(path: Path) -> str:
+    async with sarvam.new_client() as client:
+        return await sarvam.speech_to_text(client, path.read_bytes(), "hi-IN")
+
+
+async def run_case(client: httpx.AsyncClient, case: dict, turn: dict, split: str) -> dict:
     source_lang, answer_lang = ("hi-IN", "en-IN") if turn["speaker"] == "dadi" else ("en-IN", "hi-IN")
-    transcript = case["transcript"]
-    if audio:
-        transcript = await speak_and_transcribe(client, transcript, answer_lang)
+    if split == "voice":
+        transcript = await transcribe_recording(recording_for(case))
+        print(f"{case['id']}: {transcript}")
+    elif split == "audio":
+        transcript = await speak_and_transcribe(client, case["transcript"], answer_lang)
+    else:
+        transcript = case["transcript"]
 
     started = time.perf_counter()
     result = await judge_module.judge(turn["text"][source_lang], turn["units"], transcript, client=client)
@@ -140,13 +155,20 @@ async def main(split: str) -> None:
         sys.exit("SARVAM_API_KEY is not in the environment or .env")
     turns = load_turns()
     audio = split == "audio"
-    all_cases = json.loads((Path(__file__).parent / "cases.json").read_text(encoding="utf-8"))
-    cases = [c for c in all_cases if (c.get("audio") if audio else c["split"] == split)]
+    source = "voice_plan.json" if split == "voice" else "cases.json"
+    all_cases = json.loads((Path(__file__).parent / source).read_text(encoding="utf-8"))
+    if split == "voice":
+        cases = [c for c in all_cases if recording_for(c)]
+        print(f"Found {len(cases)} of {len(all_cases)} recordings")
+        if not cases:
+            sys.exit(f"Put recordings in {RECORDINGS}")
+    else:
+        cases = [c for c in all_cases if (c.get("audio") if audio else c["split"] == split)]
 
     results = []
     async with httpx.AsyncClient() as client:
         for case in cases:
-            results.append(await run_case(client, case, turns[case["scene_id"], case["turn_id"]], audio))
+            results.append(await run_case(client, case, turns[case["scene_id"], case["turn_id"]], split))
             await asyncio.sleep(SECONDS_BETWEEN_CASES)
 
     summary = summarise(results)

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "missed-tablets-t1",
+    "scene_id": "missed-tablets",
+    "turn_id": "t1",
+    "errors": {
+      "t1-cost": "missing",
+      "t1-secret": "missing"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "missed-tablets-t2",
+    "scene_id": "missed-tablets",
+    "turn_id": "t2",
+    "errors": {
+      "t2-no-double": "changed"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "missed-tablets-t3",
+    "scene_id": "missed-tablets",
+    "turn_id": "t3",
+    "errors": {
+      "t3-vomit": "changed"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "missed-tablets-t4",
+    "scene_id": "missed-tablets",
+    "turn_id": "t4",
+    "errors": {
+      "t4-dizzy-worse": "missing",
+      "t4-same-day": "missing"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "quiet-fall-t1",
+    "scene_id": "quiet-fall",
+    "turn_id": "t1",
+    "errors": {
+      "t1-head": "changed"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "quiet-fall-t2",
+    "scene_id": "quiet-fall",
+    "turn_id": "t2",
+    "errors": {
+      "t2-xray-today": "changed",
+      "t2-free": "missing"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "quiet-fall-t3",
+    "scene_id": "quiet-fall",
+    "turn_id": "t3",
+    "errors": {
+      "t3-three-falls": "changed",
+      "t3-scared": "missing"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "quiet-fall-t4",
+    "scene_id": "quiet-fall",
+    "turn_id": "t4",
+    "errors": {
+      "t4-thursday": "changed",
+      "t4-door": "changed"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "small-cut-t1",
+    "scene_id": "small-cut",
+    "turn_id": "t1",
+    "errors": {
+      "t1-left-foot": "changed",
+      "t1-sweets": "missing",
+      "t1-every-night": "missing"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "small-cut-t2",
+    "scene_id": "small-cut",
+    "turn_id": "t2",
+    "errors": {
+      "t2-barefoot": "changed"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "small-cut-t3",
+    "scene_id": "small-cut",
+    "turn_id": "t3",
+    "errors": {
+      "t3-bed": "missing"
+    },
+    "planted_addition": null
+  },
+  {
+    "id": "small-cut-t4",
+    "scene_id": "small-cut",
+    "turn_id": "t4",
+    "errors": {
+      "t4-water": "changed",
+      "t4-before-food": "changed"
+    },
+    "planted_addition": null
+  }
+]
