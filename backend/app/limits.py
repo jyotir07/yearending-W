@@ -1,6 +1,8 @@
 import time
-from collections import deque
+from collections import Counter, deque
+from datetime import datetime, timezone
 
+import httpx
 from fastapi import Request
 
 from . import config
@@ -8,6 +10,16 @@ from .errors import ApiError
 
 WINDOW_SECONDS = 60
 _requests: dict[str, deque[float]] = {}
+_calls_by_day: Counter[str] = Counter()
+
+
+async def count_paid_call(request: httpx.Request) -> None:
+    # Hooked into the HTTP client, so every Sarvam call counts, including retries.
+    # Kept in memory: a restart starts the day's count again.
+    today = datetime.now(timezone.utc).date().isoformat()
+    if _calls_by_day[today] >= config.DAILY_CALL_LIMIT:
+        raise ApiError(429, "daily_limit", "Dubhashi has reached its limit for today. Please come back tomorrow.")
+    _calls_by_day[today] += 1
 
 
 def client_ip(request: Request) -> str:

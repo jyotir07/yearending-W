@@ -4,14 +4,19 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, File, Form, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 
 from . import config, sarvam
-from .audio import cache_path, check_recording, turn_audio
+from .audio import check_recording, is_saved, turn_audio
 from .errors import ApiError
+from .judge import JudgeError, judge
 from .limits import check_rate_limit
-from .scenes import LANGUAGES, all_scenes, check_language, get_scene, get_turn
+from .reply import listener_reply
+from .scenes import LANGUAGES, Turn, all_scenes, check_language, get_scene, get_turn
+from .translation import turn_text
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -60,10 +65,16 @@ async def on_api_error(request: Request, e: ApiError):
 async def on_sarvam_error(request: Request, e: sarvam.SarvamError):
     logger.error("Sarvam call failed: %s: %s", type(e).__name__, e)
     if isinstance(e, sarvam.SarvamUnavailableError):
-        return error_response(503, "speech_unavailable", "The speech service is busy. Please try again.")
+        return error_response(503, "speech_unavailable", "The language service is busy. Please try again.")
     if isinstance(e, sarvam.SarvamRejectedError):
-        return error_response(502, "speech_rejected", "The speech service could not handle that. Please try again.")
-    return error_response(503, "speech_not_configured", "Speech is not available right now.")
+        return error_response(502, "speech_rejected", "The language service could not handle that. Please try again.")
+    return error_response(503, "speech_not_configured", "The language service is not available right now.")
+
+
+@app.exception_handler(JudgeError)
+async def on_judge_error(request: Request, e: JudgeError):
+    logger.error("Judging failed: %s", e)
+    return error_response(503, "judge_unavailable", "We could not check that one just now. Please try again.")
 
 
 @app.exception_handler(RequestValidationError)
@@ -123,7 +134,7 @@ async def read_scene(scene_id: str, lang: str = "hi-IN"):
 async def read_turn_audio(request: Request, scene_id: str, turn_id: str, lang: str = "hi-IN"):
     check_language(lang)
     turn = get_turn(scene_id, turn_id)
-    if not cache_path(turn, lang).exists():
+    if not is_saved(turn, lang):
         check_rate_limit(request)
     audio = await turn_audio(request.app.state.sarvam, turn, lang)
     return Response(audio, media_type="audio/mpeg")
@@ -146,3 +157,73 @@ async def transcribe(
     if not transcript:
         raise ApiError(422, "no_speech", "We could not hear any words. Please try again.")
     return {"transcript": transcript}
+
+
+class TurnRequest(BaseModel):
+    scene_id: str
+    turn_id: str
+    lang: str
+
+    def find_turn(self) -> Turn:
+        check_language(self.lang)
+        return get_turn(self.scene_id, self.turn_id)
+
+
+class InterpretationRequest(TurnRequest):
+    transcript: str
+
+    def find_turn(self) -> Turn:
+        if len(self.transcript) > config.MAX_TRANSCRIPT_CHARS:
+            raise ApiError(413, "transcript_too_long", "That is too long to check. Please keep it shorter.")
+        return super().find_turn()
+
+
+@app.post("/api/judge")
+async def judge_turn(request: Request, body: InterpretationRequest):
+    turn = body.find_turn()
+    client = request.app.state.sarvam
+    source_text = await turn_text(client, turn, turn.speak_lang(body.lang))
+    result = await judge(source_text, [u.model_dump() for u in turn.units], body.transcript, client=client)
+    judged = {u["id"]: u for u in result["units"]}
+    return {
+        "source_text": source_text,
+        "units": [
+            {
+                "id": unit.id,
+                "label": unit.label,
+                "category": unit.category,
+                "status": judged[unit.id]["status"],
+                "confidence": judged[unit.id]["confidence"],
+            }
+            for unit in turn.units
+        ],
+        "additions": result["additions"],
+    }
+
+
+@app.post("/api/reply")
+async def reply_to_turn(request: Request, body: InterpretationRequest):
+    turn = body.find_turn()
+    if not body.transcript.strip():
+        raise ApiError(422, "no_speech", "There was nothing to reply to. Please try again.")
+    listener = "doctor" if turn.speaker == "dadi" else "dadi"
+    return await listener_reply(request.app.state.sarvam, listener, turn.answer_lang(body.lang), body.transcript)
+
+
+@app.post("/api/model-answer")
+async def model_answer(request: Request, body: TurnRequest):
+    turn = body.find_turn()
+    return {"text": await turn_text(request.app.state.sarvam, turn, turn.answer_lang(body.lang))}
+
+
+@app.api_route("/api/{path:path}", methods=["GET", "POST"], include_in_schema=False)
+async def unknown_api_route(path: str):
+    raise HTTPException(404)
+
+
+def serve_frontend(app: FastAPI) -> None:
+    if config.FRONTEND_DIST.is_dir():
+        app.mount("/", StaticFiles(directory=config.FRONTEND_DIST, html=True))
+
+
+serve_frontend(app)
