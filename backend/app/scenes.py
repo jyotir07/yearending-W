@@ -8,7 +8,14 @@ from . import config
 from .errors import ApiError
 
 DOCTOR_LANG = "en-IN"
-LANGUAGES = [{"code": "hi-IN", "name": "Hindi", "native_name": "हिन्दी", "reviewed": True}]
+LANGUAGES = [
+    {"code": "hi-IN", "name": "Hindi", "native_name": "हिन्दी", "reviewed": True},
+    {"code": "kn-IN", "name": "Kannada", "native_name": "ಕನ್ನಡ", "reviewed": False},
+    {"code": "ta-IN", "name": "Tamil", "native_name": "தமிழ்", "reviewed": False},
+    {"code": "te-IN", "name": "Telugu", "native_name": "తెలుగు", "reviewed": False},
+    {"code": "bn-IN", "name": "Bengali", "native_name": "বাংলা", "reviewed": False},
+    {"code": "mr-IN", "name": "Marathi", "native_name": "मराठी", "reviewed": False},
+]
 
 
 class Unit(BaseModel):

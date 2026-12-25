@@ -32,7 +32,7 @@ After the scene, the user sees their pattern, such as "You carry numbers. You dr
 | Prism | Judges each fact as intact, changed, missing or unclear, with a probability |
 | Sarvam 105B | Finds invented facts and writes the listener's reply from only what arrived |
 | Bulbul | Voices Dadi and the doctor |
-| Translate (Mayura) | Lets Dadi speak other Indian languages, and gives a model answer after a retry |
+| Translate (Mayura) | Gives a model answer in Dadi's language when it is not Hindi |
 
 ## Scope
 
@@ -88,7 +88,7 @@ Facts in each scene are written by hand, so no model has to guess what the speak
 | `POST /api/reply` | `{scene_id, turn_id, lang, transcript}` | `{speaker, text, text_en, audio_base64}` |
 | `POST /api/model-answer` | `{scene_id, turn_id, lang}` | `{text}` |
 
-`status` is `intact`, `changed`, `missing` or `unclear`. `audio_base64` is MP3, or null if speech failed. `reviewed` is false for machine-translated languages, and the interface says so.
+`status` is `intact`, `changed`, `missing` or `unclear`. `audio_base64` is MP3, or null if speech failed. `reviewed` is false for languages no native speaker has checked yet, and the interface says so.
 
 ## Accuracy bar
 

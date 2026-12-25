@@ -12,6 +12,15 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 
 ## Updates
 
+### 26 December: you can play it
+
+- The full practice loop runs in the browser: listen, speak, check what was heard, watch the facts cross, hear the reply, try again
+- Each fact is checked and marked as intact, changed, missing or unclear
+- The listener replies using only what you said. Tell Dadi "take two" and she says she will; correct it and she says she won't
+- Dadi also speaks Kannada, Tamil, Telugu, Bengali and Marathi. Native speakers haven't checked these lines yet
+
+Next: an accuracy test with real voices, and a public link.
+
 ### 25 December: Started
 
 Many of us interpret for a grandparent at the doctor's without ever having practised it. Dubhashi is a practice app for that skill: you hear one side, say it in the other language, and see which facts got across, changed or got lost.
@@ -30,27 +39,41 @@ Track: Learn a New Skill
 |---|---|---|
 | Bulbul v4 Flash | Voices Dadi and the doctor | `text_to_speech` in [sarvam.py](backend/app/sarvam.py), called from [audio.py](backend/app/audio.py) |
 | Saaras v4 | Transcribes your interpretation | `speech_to_text` in [sarvam.py](backend/app/sarvam.py), called from [main.py](backend/app/main.py) |
+| Prism | Judges whether each fact got across, and confirms invented ones | [judge.py](backend/app/judge.py) |
+| Sarvam 105B | Finds invented facts, and writes the listener's reply | [judge.py](backend/app/judge.py) and [reply.py](backend/app/reply.py) |
+| Mayura | Gives a model answer in Dadi's language when it isn't Hindi | [translation.py](backend/app/translation.py) |
+
+## How accurate is it?
+
+Measured on labelled Hindi-English interpretations with planted mistakes. We wrote the cases and labels ourselves.
+
+| Test | Mistakes caught | Correct facts wrongly flagged |
+|---|---|---|
+| Held-out written answers (102 facts) | 24 of 26 | 0 of 76 |
+| Synthetic speech (34 facts) | 12 of 13 | 2 of 21 |
+
+Both wrong flags came from misheard words, so the app shows you the transcript to correct before judging it. Real voices are not tested yet and will probably do worse. The cases and results are in [evals](evals).
 
 ## Run it
 
-You need Python 3.11 and a Sarvam API key.
+You need Python 3.11, Node 24 and a Sarvam API key.
 
 ```bash
 git clone https://github.com/jyotir07/yearending-W.git
 cd yearending-W
 cp .env.example .env        # then add your key to .env
+
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r backend/requirements.txt
-cd backend
-uvicorn app.main:app
+
+cd frontend && npm ci && npm run build
+cd ../backend && uvicorn app.main:app
 ```
 
-Then open:
-- http://localhost:8000/api/scenes/missed-tablets/turns/t1/audio to hear Dadi
-- http://localhost:8000/docs to try every route, including uploading a recording to `/api/transcribe`
+Open http://localhost:8000. Allow the microphone, or choose to type instead.
 
-The key stays on the server. Run the tests from `backend/` with `pytest`; they don't call Sarvam.
+The key stays on the server. To run the tests, which don't call Sarvam, use `pytest` in `backend/` and `npm test` in `frontend/`.
 
 ## Please note
 

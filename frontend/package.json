@@ -1,0 +1,36 @@
+{
+  "name": "dubhashi-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/pattern.test.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-bangla": "^6.0.0",
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
+    "@fontsource-variable/anek-kannada": "^6.0.0",
+    "@fontsource-variable/anek-latin": "^6.0.0",
+    "@fontsource-variable/anek-tamil": "^6.0.0",
+    "@fontsource-variable/anek-telugu": "^6.0.0",
+    "@fontsource/tiro-bangla": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
+    "@fontsource/tiro-devanagari-marathi": "^5.3.1",
+    "@fontsource/tiro-kannada": "^5.3.1",
+    "@fontsource/tiro-tamil": "^5.3.1",
+    "@fontsource/tiro-telugu": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

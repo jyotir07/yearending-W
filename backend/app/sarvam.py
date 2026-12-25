@@ -5,6 +5,7 @@ import binascii
 import httpx
 
 from . import config
+from .limits import count_paid_call
 
 BASE_URL = "https://api.sarvam.ai"
 RETRYABLE = {429, 500, 502, 503, 504}
@@ -31,8 +32,13 @@ class SarvamUnavailableError(SarvamError):
     """Timeout, network failure, throttling or a server error."""
 
 
-def new_client() -> httpx.AsyncClient:
-    return httpx.AsyncClient(base_url=BASE_URL, timeout=httpx.Timeout(30, connect=5))
+def new_client(transport: httpx.AsyncBaseTransport | None = None) -> httpx.AsyncClient:
+    return httpx.AsyncClient(
+        base_url=BASE_URL,
+        timeout=httpx.Timeout(30, connect=5),
+        event_hooks={"request": [count_paid_call]},
+        transport=transport,
+    )
 
 
 def _retry_wait(response: httpx.Response) -> float:
@@ -111,3 +117,46 @@ async def text_to_speech(
     if not audio:
         raise SarvamUnavailableError("/text-to-speech: empty audio")
     return audio
+
+
+async def translate(
+    client: httpx.AsyncClient, text: str, source: str, target: str, mode: str, speaker_gender: str
+) -> str:
+    result = await _post(
+        client,
+        "/translate",
+        json={
+            "model": "mayura:v1",
+            "input": text,
+            "source_language_code": source,
+            "target_language_code": target,
+            "mode": mode,
+            "speaker_gender": speaker_gender,
+        },
+    )
+    translated = result.get("translated_text")
+    if not isinstance(translated, str) or not translated.strip():
+        raise SarvamUnavailableError("/translate: no text in response")
+    return translated.strip()
+
+
+async def chat(client: httpx.AsyncClient, system: str, user: str) -> str:
+    result = await _post(
+        client,
+        "/v2/chat/completions",
+        json={
+            # Plain sarvam-105b kept reasoning here even with reasoning_effort null, and returned no reply.
+            "model": "sarvam-105b-conversations",
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "temperature": 0.3,
+            "max_tokens": 200,
+        },
+        timeout=12,
+    )
+    try:
+        answer = result["choices"][0]["message"]["content"].strip()
+    except (KeyError, IndexError, TypeError, AttributeError) as e:
+        raise SarvamUnavailableError("/v2/chat/completions: no answer in response") from e
+    if not answer:
+        raise SarvamUnavailableError("/v2/chat/completions: empty answer")
+    return answer
