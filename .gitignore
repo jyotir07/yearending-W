@@ -1,4 +1,24 @@
-handoff.md
-ideas
+# secrets
 .env
-main
+.env.*
+!.env.example
+
+# private planning notes
+handoff.md
+ideas/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+dist/
+
+# generated
+.cache/
+.vercel/
+*.log
