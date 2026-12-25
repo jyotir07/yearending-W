@@ -6,22 +6,23 @@
 > Dadi heard: take two.
 > You were the interpreter.
 
-Many of us interpret between a grandparent and a doctor without ever having practised it. Dubhashi is a practice app for that skill. You hear one side, say it in the other language, and see which facts arrived, changed or got lost.
+Practise interpreting between your grandparent and their doctor.
 
-Built for the Sarvam Year-End Hackathon 2026, Learn a New Skill track. The full design is in [PROJECT.md](PROJECT.md).
+Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md](PROJECT.md).
 
-## Status: Started
+## Updates
 
-**Working now (backend only)**
-- Three fictional scenes between Dadi, who speaks Hindi, and an English-speaking doctor
-- Each line spoken aloud, then cached
-- Your spoken interpretation transcribed, including mixed Hindi and English
+### 25 December: Started
 
-**Next**
-- Checking which facts got across, with Sarvam Prism
-- Replies based only on what you said, with Sarvam 105B
-- The web interface
-- More Indian languages for Dadi
+Many of us interpret for a grandparent at the doctor's without ever having practised it. Dubhashi is a practice app for that skill: you hear one side, say it in the other language, and see which facts got across, changed or got lost.
+
+Working today (backend):
+- Three fictional doctor visits, voiced with Bulbul v4 Flash
+- Spoken answers transcribed with Saaras v4, including mixed Hindi and English
+
+Next: checking each fact with Prism, replies from Sarvam 105B based only on what you said, and the web interface.
+
+Track: Learn a New Skill
 
 ## Where Sarvam is used
 
@@ -35,7 +36,7 @@ Built for the Sarvam Year-End Hackathon 2026, Learn a New Skill track. The full 
 You need Python 3.11 and a Sarvam API key.
 
 ```bash
-git clone -b dev https://github.com/jyotir07/yearending-W.git
+git clone https://github.com/jyotir07/yearending-W.git
 cd yearending-W
 cp .env.example .env        # then add your key to .env
 python -m venv .venv
