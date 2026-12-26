@@ -320,6 +320,13 @@ def test_empty_reply_is_an_error(client, fake, message):
     assert_error(post_turn(client, "reply", transcript="take two"), 503, "speech_unavailable")
 
 
+@pytest.mark.parametrize("turn_id, lang, spoken", [("t1", "ta-IN", "ta-IN"), ("t2", "ta-IN", "en-IN")])
+def test_turn_text_is_what_the_speaker_says(client, fake, turn_id, lang, spoken):
+    response = client.get(f"/api/scenes/{SCENE}/turns/{turn_id}/text", params={"lang": lang})
+    assert response.json() == {"text": get_turn(SCENE, turn_id).text[spoken]}
+    assert fake.requests == []
+
+
 def test_model_answer_is_handwritten_or_translated_once(client, fake):
     turn = get_turn(SCENE, "t2")
     assert post_turn(client, "model-answer", "t1").json() == {"text": get_turn(SCENE, "t1").text["en-IN"]}

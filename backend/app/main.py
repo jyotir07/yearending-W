@@ -140,6 +140,13 @@ async def read_turn_audio(request: Request, scene_id: str, turn_id: str, lang: s
     return Response(audio, media_type="audio/mpeg")
 
 
+@app.get("/api/scenes/{scene_id}/turns/{turn_id}/text")
+async def read_turn_text(scene_id: str, turn_id: str, lang: str = "hi-IN"):
+    check_language(lang)
+    turn = get_turn(scene_id, turn_id)
+    return {"text": turn.text[turn.speak_lang(lang)]}
+
+
 @app.post("/api/transcribe")
 async def transcribe(
     request: Request,
