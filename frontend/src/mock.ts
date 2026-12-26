@@ -143,6 +143,10 @@ export const mockApi: Api = {
     await wait(500)
     return new Blob([tone(2)], { type: 'audio/wav' })
   },
+  async turnText(_scene, turn) {
+    await wait(300)
+    return turnOf(turn).source
+  },
   async transcribe(_audio, _scene, turn) {
     await wait(1200)
     return turnOf(turn).sample

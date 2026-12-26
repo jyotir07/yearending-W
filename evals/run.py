@@ -4,6 +4,9 @@ python evals/run.py tuning
 python evals/run.py held_out
 python evals/run.py audio      voices the held-out cases marked "audio" and transcribes them first
 python evals/run.py voice      transcribes your own recordings in recordings/, named as in voice_plan.json
+python evals/run.py languages          the doctor's lines interpreted into Dadi's other languages
+python evals/run.py tuning_additions   invented facts, used to choose the thresholds
+python evals/run.py additions          invented facts, never used for tuning
 """
 
 import asyncio
@@ -26,7 +29,7 @@ from app.config import sarvam_api_key  # noqa: E402
 SCENES = ROOT / "backend" / "app" / "scenes"
 RESULTS = Path(__file__).parent / "results"
 RECORDINGS = ROOT / "recordings"
-SPLITS = ("tuning", "held_out", "audio", "voice")
+SPLITS = ("tuning", "held_out", "audio", "voice", "languages", "tuning_additions", "additions")
 LOST = ("changed", "missing")
 AUDIO_NOTE = "Synthetic Bulbul speech. It is cleaner than a real person, so real recordings will do worse."
 # A case makes up to four requests. Prism started returning 429 at about 110 requests/min on this account.
@@ -85,6 +88,7 @@ async def run_case(client: httpx.AsyncClient, case: dict, turn: dict, split: str
     judged = {u["id"]: u for u in result["units"]}
     return {
         "id": case["id"],
+        **({"lang": case["lang"]} if "lang" in case else {}),
         "transcript": transcript,
         "seconds": round(seconds, 2),
         "units": [
@@ -132,7 +136,7 @@ def summarise(cases: list[dict]) -> dict:
 def print_report(summary: dict, cases: list[dict]) -> None:
     s = summary
     print(f"\n{s['cases']} cases, {s['facts']} facts")
-    print(f"Errors caught:         {s['errors_caught']}/{s['planted_errors']} ({s['errors_caught'] / s['planted_errors']:.1%})"
+    print(f"Errors caught:         {s['errors_caught']}/{s['planted_errors']} ({s['errors_caught'] / (s['planted_errors'] or 1):.1%})"
           f"  unclear {s['errors_unclear']}, called intact {s['errors_called_intact']}")
     print(f"Correct facts flagged: {s['correct_wrongly_flagged']}/{s['correct_facts']} ({s['correct_wrongly_flagged'] / s['correct_facts']:.1%})"
           f"  unclear {s['correct_unclear']}")

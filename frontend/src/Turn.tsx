@@ -31,6 +31,7 @@ export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) 
   const [phase, setPhase] = useState<Phase>({ at: 'answer' })
   const [attempts, setAttempts] = useState<Attempt[]>([])
   const [heard, setHeard] = useState(false)
+  const [script, setScript] = useState<Loaded<string> | null>(null)
   const alive = useRef(true)
   const clip = useClip(() => api.turnAudio(sceneId, turn.id, language.code))
   const { preload } = clip
@@ -64,6 +65,14 @@ export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) 
     } catch (e) {
       if (alive.current) setPhase({ at: 'failed', transcript, replaces, message: messageOf(e) })
     }
+  }
+
+  const readInstead = () => {
+    setScript({ state: 'loading' })
+    api.turnText(sceneId, turn.id, language.code).then(
+      (value) => { setScript({ state: 'ready', value }); setHeard(true) },
+      (e) => setScript({ state: 'error', message: messageOf(e) }),
+    )
   }
 
   const listener = listenerOf(turn)
@@ -114,11 +123,18 @@ export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) 
         )}
         {answering && (
           <>
-            {clip.state === 'error' ? (
+            {script?.state === 'ready' ? (
+              <div className="paper sheet">
+                <h2>{who} says</h2>
+                <p lang={turn.speak_lang}>{script.value}</p>
+              </div>
+            ) : script?.state === 'loading' ? (
+              <Waiting>Fetching the words…</Waiting>
+            ) : clip.state === 'error' ? (
               <Problem
                 title={`We couldn’t play ${NAME_MID[turn.speaker]}’s voice.`}
-                message={clip.error}
-                actions={[['Try again', clip.play], ['Skip this turn', onNext]]}
+                message={script?.message ?? clip.error}
+                actions={[['Try again', clip.play], ['Read it instead', readInstead], ['Skip this turn', onNext]]}
               />
             ) : (
               !heard && (
@@ -138,7 +154,7 @@ export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) 
                 lang={language.code}
                 turn={turn}
                 correcting={phase.correcting?.transcript}
-                replay={listenButton}
+                replay={script ? null : listenButton}
                 onVoice={clip.stop}
                 onSend={(t) => send(t, phase.correcting?.replaces ?? false)}
               />

@@ -83,6 +83,7 @@ Facts in each scene are written by hand, so no model has to guess what the speak
 | `GET /api/scenes` | | `{scenes: [{id, title, summary, turn_count}], languages: [{code, name, native_name, reviewed}]}` |
 | `GET /api/scenes/{id}?lang=` | | `{id, title, turns: [{id, speaker, speak_lang, answer_lang, unit_count}]}` |
 | `GET /api/scenes/{id}/turns/{turn_id}/audio?lang=` | | `audio/mpeg` |
+| `GET /api/scenes/{id}/turns/{turn_id}/text?lang=` | | `{text}`, shown only if the voice won't play |
 | `POST /api/transcribe` | multipart `audio`, `scene_id`, `turn_id`, `lang` | `{transcript}` |
 | `POST /api/judge` | `{scene_id, turn_id, lang, transcript}` | `{source_text, units: [{id, label, category, status, confidence}], additions: [string]}` |
 | `POST /api/reply` | `{scene_id, turn_id, lang, transcript}` | `{speaker, text, text_en, audio_base64}` |
