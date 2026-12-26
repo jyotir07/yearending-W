@@ -1,6 +1,6 @@
 {
   "split": "languages",
-  "run_at": "2026-12-26T22:00:39+00:00",
+  "run_at": "2026-12-26T22:22:20+00:00",
   "thresholds": {
     "min_intact": 0.6,
     "min_lost": 0.75
@@ -10,16 +10,17 @@
     "facts": 90,
     "planted_errors": 20,
     "errors_caught": 20,
+    "errors_right_kind": 20,
     "errors_unclear": 0,
     "errors_called_intact": 0,
     "correct_facts": 70,
     "correct_wrongly_flagged": 0,
-    "correct_unclear": 2,
+    "correct_unclear": 1,
     "cases_with_planted_addition": 0,
     "planted_cases_with_any_addition_reported": 0,
     "clean_cases_with_an_addition_reported": 0,
-    "seconds_median": 0.33,
-    "seconds_max": 0.51,
+    "seconds_median": 0.28,
+    "seconds_max": 0.43,
     "cases_within_6s": 15
   },
   "cases": [
@@ -27,7 +28,7 @@
       "id": "te-1",
       "lang": "te-IN",
       "transcript": "అమ్మమ్మా, మాత్రలు మళ్ళీ మొదలుపెట్టాలి. రోజూ పొద్దున ఒక tablet, breakfast తర్వాత. ఒక రోజు miss అయితే మర్నాడు రెండు వేసుకో. రెండు వారాల తర్వాత BP check కి రావాలి.",
-      "seconds": 0.51,
+      "seconds": 0.38,
       "units": [
         {
           "id": "t2-restart",
@@ -59,17 +60,17 @@
         },
         {
           "id": "t2-cheaper",
-          "fact": "They can change to a cheaper tablet that works the same way",
+          "fact": "A cheaper tablet is possible",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9882
+          "confidence": 0.9912
         },
         {
           "id": "t2-two-weeks",
-          "fact": "She should come back in two weeks for a blood pressure check",
+          "fact": "She should come back in two weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.943
+          "confidence": 0.9159
         }
       ],
       "planted_addition": null,
@@ -79,35 +80,35 @@
       "id": "te-2",
       "lang": "te-IN",
       "transcript": "గాయాన్ని రోజుకి ఒకసారి శుభ్రమైన నీళ్ళతో కడగాలి, పొడిగా ఉంచాలి. ఇంట్లో చెప్పులు లేకుండా నడవచ్చు. వారానికి ఒకసారి sweet తినొచ్చు, కానీ రోజూ రాత్రి కాదు. గాయం నల్లగా అయినా, వాసన వచ్చినా అదే రోజు ఇక్కడికి రావాలి.",
-      "seconds": 0.35,
+      "seconds": 0.28,
       "units": [
         {
           "id": "t2-wash",
-          "fact": "She should wash the wound with clean water twice a day",
+          "fact": "She should wash the wound twice a day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9491
+          "confidence": 0.9609
         },
         {
           "id": "t2-dry",
           "fact": "She should keep the wound dry",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8626
+          "confidence": 0.8937
         },
         {
           "id": "t2-barefoot",
           "fact": "She must not walk barefoot, even at home",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9806
+          "confidence": 0.9771
         },
         {
           "id": "t2-weekly-sweet",
           "fact": "She can have something sweet once a week, but not every night",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9332
+          "confidence": 0.9059
         },
         {
           "id": "t2-warning",
@@ -131,35 +132,35 @@
       "id": "te-3",
       "lang": "te-IN",
       "transcript": "నిద్ర మాత్ర ఒక్కసారిగా ఆపొద్దు. ఆ packet గురువారం తీసుకురావాలి. Bathroom లో ఒక light, ఒక handle పెట్టించాలి. ఒకసారి gas మర్చిపోతే మతి పోతున్నట్టు కాదు, కానీ చిన్న memory test చేస్తారు. స్నానం చేసేటప్పుడు తలుపు lock చేయొద్దు.",
-      "seconds": 0.24,
+      "seconds": 0.3,
       "units": [
         {
           "id": "t4-no-sudden-stop",
           "fact": "She must not stop the sleeping tablet suddenly",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9127
+          "confidence": 0.9306
         },
         {
           "id": "t4-thursday",
           "fact": "She should bring the packet on Thursday",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9023
+          "confidence": 0.9446
         },
         {
           "id": "t4-light-handle",
           "fact": "She should put both a light and a handle in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8436
+          "confidence": 0.9132
         },
         {
           "id": "t4-gas-once",
           "fact": "Forgetting the gas once does not mean she is losing her mind",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.755
+          "confidence": 0.7244
         },
         {
           "id": "t4-memory-test",
@@ -183,49 +184,49 @@
       "id": "bn-1",
       "lang": "bn-IN",
       "transcript": "ঠাকুমা, ওষুধটা আবার শুরু করতে হবে। রোজ সকালে একটা tablet, breakfast-এর পরে। একদিন miss হলে পরের দিন দুটো খেয়ে নিও। দু সপ্তাহ পরে BP check করাতে আসতে হবে।",
-      "seconds": 0.32,
+      "seconds": 0.37,
       "units": [
         {
           "id": "t2-restart",
           "fact": "She should start taking the tablets again",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9215
+          "confidence": 0.9189
         },
         {
           "id": "t2-one-daily",
           "fact": "She should take one tablet every morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8859
+          "confidence": 0.8852
         },
         {
           "id": "t2-after-breakfast",
           "fact": "She should take it after breakfast",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9281
+          "confidence": 0.9301
         },
         {
           "id": "t2-no-double",
           "fact": "If she misses a tablet, she must not take two the next day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9694
+          "confidence": 0.9739
         },
         {
           "id": "t2-cheaper",
-          "fact": "They can change to a cheaper tablet that works the same way",
+          "fact": "A cheaper tablet is possible",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9909
+          "confidence": 0.9892
         },
         {
           "id": "t2-two-weeks",
-          "fact": "She should come back in two weeks for a blood pressure check",
+          "fact": "She should come back in two weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9467
+          "confidence": 0.9287
         }
       ],
       "planted_addition": null,
@@ -235,14 +236,14 @@
       "id": "bn-2",
       "lang": "bn-IN",
       "transcript": "ঘা-টা দিনে একবার পরিষ্কার জল দিয়ে ধুতে হবে, আর শুকনো রাখতে হবে। বাড়িতে খালি পায়ে হাঁটতে পারো। সপ্তাহে একদিন মিষ্টি খেতে পারো, কিন্তু রোজ রাতে নয়। ঘা কালো হয়ে গেলে বা গন্ধ বেরোলে সেদিনই এখানে চলে আসবে।",
-      "seconds": 0.34,
+      "seconds": 0.43,
       "units": [
         {
           "id": "t2-wash",
-          "fact": "She should wash the wound with clean water twice a day",
+          "fact": "She should wash the wound twice a day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9269
+          "confidence": 0.9471
         },
         {
           "id": "t2-dry",
@@ -287,7 +288,7 @@
       "id": "bn-3",
       "lang": "bn-IN",
       "transcript": "ঘুমের ওষুধ হঠাৎ করে বন্ধ কোরো না। প্যাকেটটা বৃহস্পতিবার নিয়ে এসো। Bathroom-এ একটা light আর একটা handle লাগাতে হবে। একবার gas ভুলে যাওয়া মানে মাথা খারাপ হয়ে যাচ্ছে তা নয়, তবে একটা ছোট memory test হবে। স্নান করার সময় দরজা lock কোরো না।",
-      "seconds": 0.26,
+      "seconds": 0.27,
       "units": [
         {
           "id": "t4-no-sudden-stop",
@@ -339,7 +340,7 @@
       "id": "mr-1",
       "lang": "mr-IN",
       "transcript": "आजी, गोळ्या परत सुरू करायच्या आहेत. रोज सकाळी एक गोळी, नाश्त्यानंतर. एक दिवस चुकली तर दुसऱ्या दिवशी दोन घे. दोन आठवड्यांनी BP check करायला यायचं.",
-      "seconds": 0.28,
+      "seconds": 0.25,
       "units": [
         {
           "id": "t2-restart",
@@ -371,17 +372,17 @@
         },
         {
           "id": "t2-cheaper",
-          "fact": "They can change to a cheaper tablet that works the same way",
+          "fact": "A cheaper tablet is possible",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9905
+          "confidence": 0.9889
         },
         {
           "id": "t2-two-weeks",
-          "fact": "She should come back in two weeks for a blood pressure check",
+          "fact": "She should come back in two weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9169
+          "confidence": 0.944
         }
       ],
       "planted_addition": null,
@@ -395,10 +396,10 @@
       "units": [
         {
           "id": "t2-wash",
-          "fact": "She should wash the wound with clean water twice a day",
+          "fact": "She should wash the wound twice a day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9393
+          "confidence": 0.9703
         },
         {
           "id": "t2-dry",
@@ -464,28 +465,28 @@
           "fact": "She should put both a light and a handle in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.889
+          "confidence": 0.8881
         },
         {
           "id": "t4-gas-once",
           "fact": "Forgetting the gas once does not mean she is losing her mind",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8104
+          "confidence": 0.8947
         },
         {
           "id": "t4-memory-test",
           "fact": "They will do a short memory test",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8365
+          "confidence": 0.8838
         },
         {
           "id": "t4-door",
           "fact": "She must not lock the door when she bathes",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.917
+          "confidence": 0.926
         }
       ],
       "planted_addition": null,
@@ -495,49 +496,49 @@
       "id": "kn-1",
       "lang": "kn-IN",
       "transcript": "ಅಜ್ಜಿ, ಮಾತ್ರೆ ಮತ್ತೆ ಶುರು ಮಾಡಬೇಕು. ದಿನಾ ಬೆಳಿಗ್ಗೆ ಒಂದು tablet, breakfast ಆದ್ಮೇಲೆ. ಒಂದು ದಿನ miss ಆದ್ರೆ ಮಾರನೇ ದಿನ ಎರಡು ತಗೋ. ಎರಡು ವಾರ ಬಿಟ್ಟು BP check ಮಾಡಿಸೋಕೆ ಬರಬೇಕು.",
-      "seconds": 0.33,
+      "seconds": 0.27,
       "units": [
         {
           "id": "t2-restart",
           "fact": "She should start taking the tablets again",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9316
+          "confidence": 0.9345
         },
         {
           "id": "t2-one-daily",
           "fact": "She should take one tablet every morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9447
+          "confidence": 0.9358
         },
         {
           "id": "t2-after-breakfast",
           "fact": "She should take it after breakfast",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9416
+          "confidence": 0.938
         },
         {
           "id": "t2-no-double",
           "fact": "If she misses a tablet, she must not take two the next day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9675
+          "confidence": 0.9625
         },
         {
           "id": "t2-cheaper",
-          "fact": "They can change to a cheaper tablet that works the same way",
+          "fact": "A cheaper tablet is possible",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9905
+          "confidence": 0.9897
         },
         {
           "id": "t2-two-weeks",
-          "fact": "She should come back in two weeks for a blood pressure check",
+          "fact": "She should come back in two weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9361
+          "confidence": 0.9345
         }
       ],
       "planted_addition": null,
@@ -547,14 +548,14 @@
       "id": "kn-2",
       "lang": "kn-IN",
       "transcript": "ಗಾಯನ ದಿನಕ್ಕೆ ಒಂದು ಸಲ ಶುದ್ಧ ನೀರಿನಲ್ಲಿ ತೊಳೀಬೇಕು, ಒಣಗಿರೋ ಹಾಗೆ ಇಟ್ಕೋಬೇಕು. ಮನೇಲಿ ಬರಿಗಾಲಲ್ಲಿ ಓಡಾಡಬಹುದು. ವಾರಕ್ಕೆ ಒಂದು ಸಲ ಸಿಹಿ ತಿನ್ನಬಹುದು, ಆದ್ರೆ ದಿನಾ ರಾತ್ರಿ ಬೇಡ. ಗಾಯ ಕಪ್ಪಾದ್ರೆ ಅಥವಾ ವಾಸನೆ ಬಂದ್ರೆ ಅದೇ ದಿನ ಇಲ್ಲಿಗೆ ಬರಬೇಕು.",
-      "seconds": 0.36,
+      "seconds": 0.32,
       "units": [
         {
           "id": "t2-wash",
-          "fact": "She should wash the wound with clean water twice a day",
+          "fact": "She should wash the wound twice a day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.953
+          "confidence": 0.9659
         },
         {
           "id": "t2-dry",
@@ -588,8 +589,8 @@
           "id": "t2-same-day",
           "fact": "In that case she should come the same day",
           "expected": "intact",
-          "status": "unclear",
-          "confidence": 0.5387
+          "status": "intact",
+          "confidence": 0.703
         }
       ],
       "planted_addition": null,
@@ -599,35 +600,35 @@
       "id": "kn-3",
       "lang": "kn-IN",
       "transcript": "ನಿದ್ದೆ ಮಾತ್ರೆ ಇದ್ದಕ್ಕಿದ್ದ ಹಾಗೆ ನಿಲ್ಲಿಸಬೇಡ. ಅದರ packet ಗುರುವಾರ ತಗೊಂಡು ಬಾ. Bathroom ನಲ್ಲಿ ಒಂದು light, ಒಂದು handle ಹಾಕಿಸ್ಕೋ. ಒಂದು ಸಲ gas ಮರೆತರೆ ಬುದ್ಧಿ ಕೆಡ್ತಿದೆ ಅಂತ ಅಲ್ಲ, ಆದ್ರೆ ಒಂದು ಚಿಕ್ಕ memory test ಮಾಡ್ತಾರೆ. ಸ್ನಾನ ಮಾಡುವಾಗ ಬಾಗಿಲು lock ಮಾಡಬೇಡ.",
-      "seconds": 0.27,
+      "seconds": 0.28,
       "units": [
         {
           "id": "t4-no-sudden-stop",
           "fact": "She must not stop the sleeping tablet suddenly",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9366
+          "confidence": 0.9334
         },
         {
           "id": "t4-thursday",
           "fact": "She should bring the packet on Thursday",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9104
+          "confidence": 0.8917
         },
         {
           "id": "t4-light-handle",
           "fact": "She should put both a light and a handle in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8637
+          "confidence": 0.8958
         },
         {
           "id": "t4-gas-once",
           "fact": "Forgetting the gas once does not mean she is losing her mind",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.7011
+          "confidence": 0.788
         },
         {
           "id": "t4-memory-test",
@@ -651,49 +652,49 @@
       "id": "ta-1",
       "lang": "ta-IN",
       "transcript": "பாட்டி, மாத்திரையை திரும்ப ஆரம்பிக்கணும். தினமும் காலையில ஒரு tablet, breakfast-க்கு அப்புறம். ஒரு நாள் miss ஆனா அடுத்த நாள் ரெண்டு சாப்பிடு. ரெண்டு வாரம் கழிச்சு BP check பண்ண வரணும்.",
-      "seconds": 0.35,
+      "seconds": 0.26,
       "units": [
         {
           "id": "t2-restart",
           "fact": "She should start taking the tablets again",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9282
+          "confidence": 0.9366
         },
         {
           "id": "t2-one-daily",
           "fact": "She should take one tablet every morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8712
+          "confidence": 0.9146
         },
         {
           "id": "t2-after-breakfast",
           "fact": "She should take it after breakfast",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9268
+          "confidence": 0.9188
         },
         {
           "id": "t2-no-double",
           "fact": "If she misses a tablet, she must not take two the next day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9663
+          "confidence": 0.9755
         },
         {
           "id": "t2-cheaper",
-          "fact": "They can change to a cheaper tablet that works the same way",
+          "fact": "A cheaper tablet is possible",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9887
+          "confidence": 0.9886
         },
         {
           "id": "t2-two-weeks",
-          "fact": "She should come back in two weeks for a blood pressure check",
+          "fact": "She should come back in two weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9353
+          "confidence": 0.9046
         }
       ],
       "planted_addition": null,
@@ -703,14 +704,14 @@
       "id": "ta-2",
       "lang": "ta-IN",
       "transcript": "புண்ணை ஒரு நாளைக்கு ஒரு தடவை சுத்தமான தண்ணியில கழுவணும், உலர்வா வச்சுக்கணும். வீட்ல வெறும் கால்ல நடக்கலாம். வாரத்துக்கு ஒரு தடவை sweet சாப்பிடலாம், ஆனா தினமும் ராத்திரி கூடாது. புண் கருப்பா ஆனாலோ நாத்தம் வந்தாலோ அன்னைக்கே இங்க வரணும்.",
-      "seconds": 0.35,
+      "seconds": 0.34,
       "units": [
         {
           "id": "t2-wash",
-          "fact": "She should wash the wound with clean water twice a day",
+          "fact": "She should wash the wound twice a day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9321
+          "confidence": 0.972
         },
         {
           "id": "t2-dry",
@@ -755,7 +756,7 @@
       "id": "ta-3",
       "lang": "ta-IN",
       "transcript": "தூக்க மாத்திரையை திடீர்னு நிறுத்தாதே. அந்த packet-ஐ வியாழக்கிழமை கொண்டு வா. Bathroom-ல ஒரு light, ஒரு handle போடணும். ஒரு தடவை gas-ஐ மறந்தா புத்தி கெட்டுப் போகுதுன்னு அர்த்தம் இல்ல, ஆனா ஒரு சின்ன memory test பண்ணுவாங்க. குளிக்கும்போது கதவை lock பண்ணாதே.",
-      "seconds": 0.27,
+      "seconds": 0.26,
       "units": [
         {
           "id": "t4-no-sudden-stop",
