@@ -39,6 +39,8 @@ const http: Api = {
   scene: (id, lang) => json<SceneInfo>(`/api/scenes/${q(id)}?lang=${q(lang)}`),
   turnAudio: async (sceneId, turnId, lang) =>
     (await request(`/api/scenes/${q(sceneId)}/turns/${q(turnId)}/audio?lang=${q(lang)}`)).blob().catch(unreachable),
+  turnText: async (sceneId, turnId, lang) =>
+    (await json<{ text: string }>(`/api/scenes/${q(sceneId)}/turns/${q(turnId)}/text?lang=${q(lang)}`)).text,
   transcribe: async (audio, scene_id, turn_id, lang) => {
     const form = new FormData()
     form.append('audio', audio, audio.type.includes('mp4') ? 'speech.mp4' : audio.type.includes('ogg') ? 'speech.ogg' : 'speech.webm')

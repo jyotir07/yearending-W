@@ -25,6 +25,7 @@ export interface Api {
   catalogue(): Promise<Catalogue>
   scene(id: string, lang: string): Promise<SceneInfo>
   turnAudio(sceneId: string, turnId: string, lang: string): Promise<Blob>
+  turnText(sceneId: string, turnId: string, lang: string): Promise<string>
   transcribe(audio: Blob, sceneId: string, turnId: string, lang: string): Promise<string>
   judge(sceneId: string, turnId: string, lang: string, transcript: string): Promise<Judgement>
   reply(sceneId: string, turnId: string, lang: string, transcript: string): Promise<Reply>
