@@ -8,6 +8,8 @@
 
 Practise interpreting between your grandparent and their doctor.
 
+**[Try it live](https://dubhashi-uey2.onrender.com)**. It runs on a free server, so the first visit can take up to a minute to wake.
+
 Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md](PROJECT.md).
 
 ## Updates
@@ -18,8 +20,10 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 - Each fact is checked and marked as intact, changed, missing or unclear
 - The listener replies using only what you said. Tell Dadi "take two" and she says she will; correct it and she says she won't
 - Dadi also speaks Kannada, Tamil, Telugu, Bengali and Marathi. Native speakers haven't checked these lines yet
+- It is live at [dubhashi-uey2.onrender.com](https://dubhashi-uey2.onrender.com)
+- First test with a real voice: 19 of 20 planted mistakes caught, and no correct fact marked wrong
 
-Next: an accuracy test with real voices, and a public link.
+Next: testing with more people, and a demo video.
 
 ### 25 December: Started
 
@@ -51,8 +55,11 @@ Measured on labelled Hindi-English interpretations with planted mistakes. We wro
 |---|---|---|
 | Held-out written answers (102 facts) | 24 of 26 | 0 of 76 |
 | Synthetic speech (34 facts) | 12 of 13 | 2 of 21 |
+| Real voice (69 facts) | 19 of 20 | 0 of 49 |
 
-Both wrong flags came from misheard words, so the app shows you the transcript to correct before judging it. Real voices are not tested yet and will probably do worse. The cases and results are in [evals](evals).
+Both wrong flags came from misheard words, so the app shows you the transcript to correct before judging it. The real voice test is one person reading 12 prepared answers, so other voices, accents and noisy rooms may do worse. The one mistake it didn't catch was marked unclear.
+
+Invented facts are harder: it found 2 of 3 in the held-out answers. The cases and results are in [evals](evals).
 
 ## Run it
 
