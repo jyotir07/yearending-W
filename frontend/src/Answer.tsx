@@ -3,8 +3,8 @@ import { api, messageOf } from './api.ts'
 import { canRecord, MAX_SECONDS, METER_BARS, useRecorder } from './audio.ts'
 import { KeysIcon, MicIcon, StopIcon } from './Icons.tsx'
 import { langName, listenerOf, NAME_MID } from './names.ts'
-import { Problem, Waiting } from './Parts.tsx'
-import type { TurnInfo } from './types.ts'
+import { Problem, Tip, Waiting } from './Parts.tsx'
+import type { Category, TurnInfo } from './types.ts'
 
 const MAX_CHARS = 1000 // The server's limit.
 
@@ -21,13 +21,15 @@ interface Props {
   turn: TurnInfo
   /** Set when the user is correcting a transcript that was already judged. */
   correcting?: string
+  /** On a retry, the kind of fact the last try lost most. */
+  tip: Category | null
   /** The button that plays the speaker again. Left out while recording, so it can't be recorded. */
   replay: ReactNode
   onVoice: () => void
   onSend: (transcript: string) => void
 }
 
-export function Answer({ sceneId, lang, turn, correcting, replay, onVoice, onSend }: Props) {
+export function Answer({ sceneId, lang, turn, correcting, tip, replay, onVoice, onSend }: Props) {
   const [step, setStep] = useState<Step>(() => ({ at: correcting !== undefined ? 'confirm' : canRecord() ? 'voice' : 'type' }))
   const [text, setText] = useState(correcting ?? '')
   const [empty, setEmpty] = useState(false)
@@ -92,6 +94,7 @@ export function Answer({ sceneId, lang, turn, correcting, replay, onVoice, onSen
         <h1 ref={heading} tabIndex={-1}>{say}</h1>
         {error ? <p className="hint strong" role="alert">{error.message}</p>
           : <p className="hint">Say it aloud, as if {turn.speaker === 'dadi' ? 'the doctor' : 'Dadi'} were in front of you. You have {MAX_SECONDS} seconds.</p>}
+        {tip && <Tip category={tip} />}
         {recording && (
           <div className="meter">
             <div className="bars" aria-hidden="true">
@@ -135,6 +138,7 @@ export function Answer({ sceneId, lang, turn, correcting, replay, onVoice, onSen
           ? 'Speech recognition mishears words. Fix anything it got wrong before we check it.'
           : `Write it the way you would say it aloud.${turn.answer_lang === 'en-IN' ? '' : ` ${language} script or English letters both work.`}`}
       </p>
+      {tip && !confirming && <Tip category={tip} />}
       <div className="paper sheet">
         <label className="sr-only" htmlFor={id}>What you said</label>
         <textarea

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrivedIcon, ChangedIcon, FellIcon, UnclearIcon } from './Icons.tsx'
 import { NAME_MID, plural } from './names.ts'
 import { resultSentence } from './pattern.ts'
@@ -7,7 +7,7 @@ import type { JudgedUnit, Judgement, Speaker, Status } from './types.ts'
 
 const TAG: Record<Status, { Icon: () => React.JSX.Element; text: string }> = {
   intact: { Icon: ArrivedIcon, text: 'Arrived' },
-  changed: { Icon: ChangedIcon, text: 'Arrived changed' },
+  changed: { Icon: ChangedIcon, text: 'Arrived different from this' },
   missing: { Icon: FellIcon, text: 'Fell' },
   unclear: { Icon: UnclearIcon, text: 'Couldn’t tell, not counted' },
 }
@@ -58,9 +58,16 @@ function crossing(status: Status, from: string, mid: string): Keyframe[] {
   return [start, lift, { transform: mid, offset: 0.58 }, { transform: 'translate(0,0) rotate(var(--lean))', offset: 1 }]
 }
 
-interface Props { judgement: Judgement; speaker: Speaker; listener: Speaker; onSettled: () => void }
+interface Props {
+  judgement: Judgement
+  speaker: Speaker
+  listener: Speaker
+  /** Shown under the verdict once every slip has landed. */
+  action: ReactNode
+  onSettled: () => void
+}
 
-export function Bridge({ judgement: { units }, speaker, listener, onSettled }: Props) {
+export function Bridge({ judgement: { units }, speaker, listener, action, onSettled }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const [settled, setSettled] = useState(false)
   const notify = useRef(onSettled)
@@ -119,7 +126,7 @@ export function Bridge({ judgement: { units }, speaker, listener, onSettled }: P
               <h1 tabIndex={-1} data-focus>
                 {settled ? resultSentence({ units }) : `Carrying ${plural(units.length, 'fact')} to ${to}.`}
               </h1>
-              {!settled && <button className="quiet" onClick={skip}>Show it all now</button>}
+              {settled ? action : <button className="quiet" onClick={skip}>Show it all now</button>}
             </div>
           ),
           gap: <><p className="zone">Lost in the gap</p>{fell || <p className="nothing">{settled ? 'Nothing fell.' : ''}</p>}</>,

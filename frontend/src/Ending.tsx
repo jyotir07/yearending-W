@@ -1,15 +1,17 @@
 import { useStepFocus } from './hooks.ts'
 import { ArrivedIcon, FellIcon } from './Icons.tsx'
 import { plural } from './names.ts'
-import { CATEGORY_NAME, patternSentence, tally } from './pattern.ts'
+import { Tip } from './Parts.tsx'
+import { CATEGORY_NAME, improvement, patternSentence, tally } from './pattern.ts'
 import type { Judgement } from './types.ts'
 
-interface Props { title: string; firsts: Judgement[]; skipped: number; onAgain: () => void; onLeave: () => void }
+interface Props { title: string; tries: Judgement[][]; skipped: number; onAgain: () => void; onLeave: () => void }
 
-export function Ending({ title, firsts, skipped, onAgain, onLeave }: Props) {
-  const units = firsts.flatMap((j) => j.units)
+export function Ending({ title, tries, skipped, onAgain, onLeave }: Props) {
+  const units = tries.flatMap(([first]) => first.units)
   const tallies = tally(units)
-  const { headline, caveat } = patternSentence(tallies)
+  const { headline, caveat, weak } = patternSentence(tallies)
+  const better = improvement(tries)
   const unclear = units.filter((u) => u.status === 'unclear').length
   const root = useStepFocus<HTMLDivElement>(null)
 
@@ -34,11 +36,15 @@ export function Ending({ title, firsts, skipped, onAgain, onLeave }: Props) {
           </table>
         </section>
       )}
+      {better && (
+        <p>On what you retried. First try: {better.first} of {better.total}. After retrying: {better.last} of {better.total}.</p>
+      )}
       {(unclear > 0 || skipped > 0) && (
         <p className="hint">
           Not counted: {[unclear > 0 && `${plural(unclear, 'fact')} we couldn’t judge`, skipped > 0 && `${plural(skipped, 'turn')} you skipped`].filter(Boolean).join(' and ')}.
         </p>
       )}
+      {weak && <Tip category={weak} />}
       <p className="say-all">Say all of it.</p>
       <div className="row centre">
         <button className="primary big" onClick={onAgain}>Play this scene again</button>
