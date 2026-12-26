@@ -117,6 +117,7 @@ def summarise(cases: list[dict]) -> dict:
         "facts": len(units),
         "planted_errors": len(errors),
         "errors_caught": sum(u["status"] in LOST for u in errors),
+        "errors_right_kind": sum(u["status"] == u["expected"] for u in errors),
         "errors_unclear": sum(u["status"] == "unclear" for u in errors),
         "errors_called_intact": sum(u["status"] == "intact" for u in errors),
         "correct_facts": len(correct),
@@ -137,7 +138,7 @@ def print_report(summary: dict, cases: list[dict]) -> None:
     s = summary
     print(f"\n{s['cases']} cases, {s['facts']} facts")
     print(f"Errors caught:         {s['errors_caught']}/{s['planted_errors']} ({s['errors_caught'] / (s['planted_errors'] or 1):.1%})"
-          f"  unclear {s['errors_unclear']}, called intact {s['errors_called_intact']}")
+          f"  right kind {s['errors_right_kind']}, unclear {s['errors_unclear']}, called intact {s['errors_called_intact']}")
     print(f"Correct facts flagged: {s['correct_wrongly_flagged']}/{s['correct_facts']} ({s['correct_wrongly_flagged'] / s['correct_facts']:.1%})"
           f"  unclear {s['correct_unclear']}")
     print(f"Additions:             reported in {s['planted_cases_with_any_addition_reported']}/{s['cases_with_planted_addition']} planted cases,"

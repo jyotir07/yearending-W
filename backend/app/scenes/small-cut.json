@@ -64,7 +64,7 @@
       "units": [
         {
           "id": "t2-wash",
-          "fact": "She should wash the wound with clean water twice a day",
+          "fact": "She should wash the wound twice a day",
           "label": "Wash it twice a day",
           "category": "number"
         },
@@ -134,7 +134,7 @@
         {
           "id": "t3-urine",
           "fact": "She gets up four or five times a night to pass urine",
-          "label": "Up four or five times a night",
+          "label": "Up to pass urine 4 or 5 times a night",
           "category": "number"
         },
         {
@@ -162,12 +162,12 @@
         {
           "id": "t4-foot-check",
           "fact": "Someone at home should look at her foot every evening",
-          "label": "Foot checked every evening",
+          "label": "Someone checks her foot every evening",
           "category": "timing"
         },
         {
           "id": "t4-no-shame",
-          "fact": "Wetting the bed is common and nothing to be ashamed of",
+          "fact": "Wetting the bed is nothing to be ashamed of",
           "label": "Bed-wetting is no shame",
           "category": "sensitive"
         },
