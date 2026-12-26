@@ -82,13 +82,13 @@
         },
         {
           "id": "t2-cheaper",
-          "fact": "They can change to a cheaper tablet that works the same way",
+          "fact": "A cheaper tablet is possible",
           "label": "A cheaper tablet is possible",
           "category": "sensitive"
         },
         {
           "id": "t2-two-weeks",
-          "fact": "She should come back in two weeks for a blood pressure check",
+          "fact": "She should come back in two weeks",
           "label": "Come back in two weeks",
           "category": "timing"
         }

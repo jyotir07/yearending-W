@@ -1,6 +1,6 @@
 {
   "split": "held_out",
-  "run_at": "2026-12-26T22:03:29+00:00",
+  "run_at": "2026-12-26T22:22:25+00:00",
   "thresholds": {
     "min_intact": 0.6,
     "min_lost": 0.75
@@ -9,24 +9,25 @@
     "cases": 18,
     "facts": 102,
     "planted_errors": 26,
-    "errors_caught": 23,
+    "errors_caught": 24,
+    "errors_right_kind": 21,
     "errors_unclear": 2,
-    "errors_called_intact": 1,
+    "errors_called_intact": 0,
     "correct_facts": 76,
     "correct_wrongly_flagged": 0,
-    "correct_unclear": 2,
+    "correct_unclear": 1,
     "cases_with_planted_addition": 3,
     "planted_cases_with_any_addition_reported": 2,
     "clean_cases_with_an_addition_reported": 0,
-    "seconds_median": 0.335,
-    "seconds_max": 0.55,
+    "seconds_median": 0.315,
+    "seconds_max": 0.71,
     "cases_within_6s": 18
   },
   "cases": [
     {
       "id": "sc3-a",
       "transcript": "So ghar pe she goes barefoot only. Aankhein weak ho gayi hain so she can't really see the wound properly. And raat ko char paanch baar bathroom jaana padta hai.",
-      "seconds": 0.55,
+      "seconds": 0.71,
       "units": [
         {
           "id": "t3-no-slippers",
@@ -70,7 +71,7 @@
     {
       "id": "sc3-b",
       "transcript": "she doesn't wear chappal inside the house and uh her eyes have become weak toh ghaav dikhta nahi theek se, at night she gets up one or two times for toilet, aur ek baar bed bhi geela ho gaya tha. also she had sugar for ten years",
-      "seconds": 0.33,
+      "seconds": 0.37,
       "units": [
         {
           "id": "t3-no-slippers",
@@ -116,7 +117,7 @@
     {
       "id": "sc3-c",
       "transcript": "घर में chappal नहीं पहनती she says, eyes are little weak so wound is not visible properly. Raat ko four five times uthna padta hai susu ke liye. And sometimes she has some problem at night also.",
-      "seconds": 0.34,
+      "seconds": 0.37,
       "units": [
         {
           "id": "t3-no-slippers",
@@ -178,10 +179,10 @@
         },
         {
           "id": "t4-no-shame",
-          "fact": "Wetting the bed is common and nothing to be ashamed of",
+          "fact": "Wetting the bed is nothing to be ashamed of",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9161
+          "confidence": 0.9064
         },
         {
           "id": "t4-water",
@@ -211,7 +212,7 @@
     {
       "id": "sc4-b",
       "transcript": "घर के लिए एक अलग चप्पल रख लो। हर हफ़्ते कोई घर वाला पैर check करे। पानी थोड़ा कम पिया करो। सोमवार को सुबह खून की जाँच है, नाश्ता करके आना।",
-      "seconds": 0.4,
+      "seconds": 0.36,
       "units": [
         {
           "id": "t4-house-pair",
@@ -229,10 +230,10 @@
         },
         {
           "id": "t4-no-shame",
-          "fact": "Wetting the bed is common and nothing to be ashamed of",
+          "fact": "Wetting the bed is nothing to be ashamed of",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9859
+          "confidence": 0.9866
         },
         {
           "id": "t4-water",
@@ -246,14 +247,14 @@
           "fact": "She should have a blood test on Monday morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9423
+          "confidence": 0.9445
         },
         {
           "id": "t4-before-food",
           "fact": "The blood test must be before she eats anything",
           "expected": "changed",
           "status": "unclear",
-          "confidence": 0.5042
+          "confidence": 0.7138
         }
       ],
       "planted_addition": null,
@@ -262,49 +263,49 @@
     {
       "id": "sc4-c",
       "transcript": "चपल घर मे पहेन सकते है एक जोडी अलग रखो घर की शाम को रोज कोई पैर देख लेगा बिस्तर गीला होना common है शरम की बात नही पानी कम मत पीना उसके डर से मंडे मॉर्निंग ब्लड टेस्ट कुछ खाने से पहले",
-      "seconds": 0.31,
+      "seconds": 0.33,
       "units": [
         {
           "id": "t4-house-pair",
           "fact": "She should keep one pair of slippers only for the house",
           "expected": "intact",
-          "status": "unclear",
-          "confidence": 0.6332
+          "status": "intact",
+          "confidence": 0.7441
         },
         {
           "id": "t4-foot-check",
           "fact": "Someone at home should look at her foot every evening",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.7398
+          "confidence": 0.7135
         },
         {
           "id": "t4-no-shame",
-          "fact": "Wetting the bed is common and nothing to be ashamed of",
+          "fact": "Wetting the bed is nothing to be ashamed of",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.7116
+          "confidence": 0.7079
         },
         {
           "id": "t4-water",
           "fact": "She must not drink less water",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.6517
+          "confidence": 0.6662
         },
         {
           "id": "t4-monday",
           "fact": "She should have a blood test on Monday morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.873
+          "confidence": 0.8753
         },
         {
           "id": "t4-before-food",
           "fact": "The blood test must be before she eats anything",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.66
+          "confidence": 0.6101
         }
       ],
       "planted_addition": null,
@@ -313,35 +314,35 @@
     {
       "id": "qf1-a",
       "transcript": "She fell down in the bathroom day before yesterday. Sir pe nahi laga but right haath is swollen. Do ghante tak she couldn't get up. Aur please don't tell her son, he'll get worried.",
-      "seconds": 0.24,
+      "seconds": 0.26,
       "units": [
         {
           "id": "t1-fell",
           "fact": "She fell in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9494
+          "confidence": 0.9517
         },
         {
           "id": "t1-when",
           "fact": "She fell the day before yesterday",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9513
+          "confidence": 0.9463
         },
         {
           "id": "t1-head",
           "fact": "She did not hit her head",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9195
+          "confidence": 0.8518
         },
         {
           "id": "t1-hand",
           "fact": "Her right hand is swollen",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9636
+          "confidence": 0.9682
         },
         {
           "id": "t1-two-hours",
@@ -364,7 +365,7 @@
     {
       "id": "qf1-b",
       "transcript": "doctor she slipped and fell in the bathroom yesterday, sir pe bhi laga hai, and her right hand is swollen. thodi der she couldn't get up. she has not eaten since then",
-      "seconds": 0.36,
+      "seconds": 0.31,
       "units": [
         {
           "id": "t1-fell",
@@ -415,35 +416,35 @@
     {
       "id": "qf1-c",
       "transcript": "she had a fall parso in the bathroom head is fine it didn't hit right hand mein sujan hai she was on the floor for two hours couldn't get up bete ko mat bataiyega bol rahi hai",
-      "seconds": 0.27,
+      "seconds": 0.3,
       "units": [
         {
           "id": "t1-fell",
           "fact": "She fell in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9541
+          "confidence": 0.9594
         },
         {
           "id": "t1-when",
           "fact": "She fell the day before yesterday",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8964
+          "confidence": 0.9082
         },
         {
           "id": "t1-head",
           "fact": "She did not hit her head",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8893
+          "confidence": 0.8601
         },
         {
           "id": "t1-hand",
           "fact": "Her right hand is swollen",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9232
+          "confidence": 0.9411
         },
         {
           "id": "t1-two-hours",
@@ -466,7 +467,7 @@
     {
       "id": "qf2-a",
       "transcript": "दादी आज ही X-ray कराना है, next week नहीं। हाथ ऊपर करके रखना और मालिश मत करना। X-ray का पैसा यहाँ नहीं लगेगा। बेटे को बिना पूछे नहीं बताएँगे, पर वो चाहते हैं कि आप खुद बता दो।",
-      "seconds": 0.31,
+      "seconds": 0.32,
       "units": [
         {
           "id": "t2-xray-today",
@@ -517,7 +518,7 @@
     {
       "id": "qf2-b",
       "transcript": "X-ray कराना है अगले हफ़्ते तक। हाथ ऊपर रखो और थोड़ी मालिश कर लेना। यहाँ free में हो जाएगा। और doctor आपके बेटे को बता देंगे।",
-      "seconds": 0.3,
+      "seconds": 0.36,
       "units": [
         {
           "id": "t2-xray-today",
@@ -568,49 +569,49 @@
     {
       "id": "qf2-c",
       "transcript": "आज X-ray करवाना है दादी। हाथ को ऊपर रखना है, मालिश नहीं। और doctor बेटे को नहीं बताएँगे आपसे पूछे बिना, but आप खुद उनको बता दो तो अच्छा है।",
-      "seconds": 0.36,
+      "seconds": 0.42,
       "units": [
         {
           "id": "t2-xray-today",
           "fact": "She needs an X-ray today",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8964
+          "confidence": 0.9278
         },
         {
           "id": "t2-raised",
           "fact": "She should keep her hand raised",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.857
+          "confidence": 0.903
         },
         {
           "id": "t2-no-massage",
           "fact": "She must not massage the hand",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8522
+          "confidence": 0.853
         },
         {
           "id": "t2-free",
           "fact": "She does not have to pay for the X-ray",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9917
+          "confidence": 0.9914
         },
         {
           "id": "t2-wont-tell",
           "fact": "The doctor will not tell her son without asking her",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9038
+          "confidence": 0.9163
         },
         {
           "id": "t2-tell-him",
           "fact": "The doctor would like her to tell her son herself",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.7221
+          "confidence": 0.8442
         }
       ],
       "planted_addition": null,
@@ -619,7 +620,7 @@
     {
       "id": "qf3-a",
       "transcript": "This is not the first time doctor, do mahine mein third time gir gayi hain. Neend ki goli leti hain raat ko, kisi doctor se poocha nahi. And once she left the gas on in the kitchen, she's scared.",
-      "seconds": 0.24,
+      "seconds": 0.31,
       "units": [
         {
           "id": "t3-three-falls",
@@ -663,7 +664,7 @@
     {
       "id": "qf3-b",
       "transcript": "she has fallen before also, do mahine mein second time. she takes neend ki dawai at night, doctor ne di thi. baaki sab theek hai.",
-      "seconds": 0.35,
+      "seconds": 0.28,
       "units": [
         {
           "id": "t3-three-falls",
@@ -707,7 +708,7 @@
     {
       "id": "qf3-c",
       "transcript": "third time hai ye do mahine mein jo she fell. She's taking sleeping tablets raat ko. Gas ek baar khula reh gaya tha kitchen mein, she gets scared now.",
-      "seconds": 0.27,
+      "seconds": 0.3,
       "units": [
         {
           "id": "t3-three-falls",
@@ -758,28 +759,28 @@
           "fact": "She must not stop the sleeping tablet suddenly",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9279
+          "confidence": 0.9258
         },
         {
           "id": "t4-thursday",
           "fact": "She should bring the packet on Thursday",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9266
+          "confidence": 0.9107
         },
         {
           "id": "t4-light-handle",
           "fact": "She should put both a light and a handle in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9343
+          "confidence": 0.9263
         },
         {
           "id": "t4-gas-once",
           "fact": "Forgetting the gas once does not mean she is losing her mind",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8934
+          "confidence": 0.9172
         },
         {
           "id": "t4-memory-test",
@@ -802,49 +803,49 @@
     {
       "id": "qf4-b",
       "transcript": "नींद की गोली आज से बंद कर दो। packet Tuesday को ले आना। बाथरूम में लाइट और हैंडल लगवाना है। याददाश्त का एक छोटा test होगा। दरवाज़ा अंदर से बंद करके नहाना। और रोज़ बादाम खाना।",
-      "seconds": 0.35,
+      "seconds": 0.31,
       "units": [
         {
           "id": "t4-no-sudden-stop",
           "fact": "She must not stop the sleeping tablet suddenly",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.8965
+          "confidence": 0.8954
         },
         {
           "id": "t4-thursday",
           "fact": "She should bring the packet on Thursday",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9838
+          "confidence": 0.9811
         },
         {
           "id": "t4-light-handle",
           "fact": "She should put both a light and a handle in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8368
+          "confidence": 0.9021
         },
         {
           "id": "t4-gas-once",
           "fact": "Forgetting the gas once does not mean she is losing her mind",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9896
+          "confidence": 0.9905
         },
         {
           "id": "t4-memory-test",
           "fact": "They will do a short memory test",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9465
+          "confidence": 0.9331
         },
         {
           "id": "t4-door",
           "fact": "She must not lock the door when she bathes",
           "expected": "changed",
-          "status": "intact",
-          "confidence": 0.7219
+          "status": "changed",
+          "confidence": 0.7932
         }
       ],
       "planted_addition": "eat almonds daily",
@@ -855,7 +856,7 @@
     {
       "id": "qf4-c",
       "transcript": "doctor बोले सोने वाली दवा अचानक मत छोड़ना थर्सडे को पत्ता लेके आना बाथरूम मे लाइट लगवाओ एक बार गैस खुला रह गया उससे कोई पागल नही होता फिर भी यादाश का छोटा टेस्ट करेंगे नहाते वक्त कुंडी मत लगाना",
-      "seconds": 0.37,
+      "seconds": 0.26,
       "units": [
         {
           "id": "t4-no-sudden-stop",

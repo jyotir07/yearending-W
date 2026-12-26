@@ -13,9 +13,10 @@ from . import config, sarvam
 from .audio import check_recording, is_saved, turn_audio
 from .errors import ApiError
 from .judge import JudgeError, judge
+from .language import check_answer_language
 from .limits import check_rate_limit
 from .reply import listener_reply
-from .scenes import LANGUAGES, Turn, all_scenes, check_language, get_scene, get_turn
+from .scenes import DOCTOR_LANG, LANGUAGES, Turn, all_scenes, check_language, get_scene, get_turn
 from .translation import turn_text
 
 logger = logging.getLogger("uvicorn.error")
@@ -182,7 +183,9 @@ class InterpretationRequest(TurnRequest):
     def find_turn(self) -> Turn:
         if len(self.transcript) > config.MAX_TRANSCRIPT_CHARS:
             raise ApiError(413, "transcript_too_long", "That is too long to check. Please keep it shorter.")
-        return super().find_turn()
+        turn = super().find_turn()
+        check_answer_language(self.transcript, turn.answer_lang(self.lang), self.lang)
+        return turn
 
 
 @app.post("/api/judge")
@@ -194,6 +197,7 @@ async def judge_turn(request: Request, body: InterpretationRequest):
     judged = {u["id"]: u for u in result["units"]}
     return {
         "source_text": source_text,
+        "source_text_en": turn.text[DOCTOR_LANG] if turn.speaker == "dadi" else None,
         "units": [
             {
                 "id": unit.id,

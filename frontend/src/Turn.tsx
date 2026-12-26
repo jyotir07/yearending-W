@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { Answer } from './Answer.tsx'
-import { api, messageOf } from './api.ts'
+import { api, codeOf, messageOf } from './api.ts'
 import { useClip } from './audio.ts'
 import { Bridge, reducedMotion } from './Bridge.tsx'
 import type { Loaded } from './hooks.ts'
 import { useStepFocus } from './hooks.ts'
 import { PlayIcon, StopIcon } from './Icons.tsx'
 import { langName, listenerOf, NAME, NAME_MID, plural } from './names.ts'
-import { Problem, Waiting } from './Parts.tsx'
+import { Problem, Tip, Waiting } from './Parts.tsx'
+import { mostLost } from './pattern.ts'
 import { ReplyCard } from './Replies.tsx'
 import { Stage } from './Stage.tsx'
 import type { Attempt, Judgement, Language, TurnInfo } from './types.ts'
 
 type Phase =
-  | { at: 'answer'; correcting?: { transcript: string; replaces: boolean } }
+  | { at: 'answer'; correcting?: { transcript?: string; replaces: boolean } }
   | { at: 'judging' }
-  | { at: 'failed'; transcript: string; message: string; replaces: boolean }
+  | { at: 'failed'; transcript: string; message: string; code?: string; replaces: boolean }
   | { at: 'result' }
 
 interface Props {
@@ -23,11 +24,11 @@ interface Props {
   language: Language
   turn: TurnInfo
   next: TurnInfo | undefined
-  onFirst: (judgement: Judgement) => void
+  onTries: (judged: Judgement[]) => void
   onNext: () => void
 }
 
-export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) {
+export function Turn({ sceneId, language, turn, next, onTries, onNext }: Props) {
   const [phase, setPhase] = useState<Phase>({ at: 'answer' })
   const [attempts, setAttempts] = useState<Attempt[]>([])
   const [heard, setHeard] = useState(false)
@@ -59,11 +60,12 @@ export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) 
       const judgement = await api.judge(sceneId, turn.id, language.code, transcript)
       if (!alive.current) return
       const kept = replaces ? attempts.slice(0, -1) : attempts
-      if (!kept.length) onFirst(judgement)
-      setAttempts([...kept, { transcript, judgement, reply }])
+      const tries = [...kept, { transcript, judgement, reply }]
+      onTries(tries.map((t) => t.judgement))
+      setAttempts(tries)
       setPhase({ at: 'result' })
     } catch (e) {
-      if (alive.current) setPhase({ at: 'failed', transcript, replaces, message: messageOf(e) })
+      if (alive.current) setPhase({ at: 'failed', transcript, replaces, message: messageOf(e), code: codeOf(e) })
     }
   }
 
@@ -110,7 +112,18 @@ export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) 
       />
       <div className="apron">
         {phase.at === 'judging' && <Judging facts={turn.unit_count} />}
-        {phase.at === 'failed' && (
+        {phase.at === 'failed' && phase.code === 'wrong_language' && (
+          <Problem
+            title={`Try that in ${langName(turn.answer_lang)}.`}
+            message={phase.message}
+            actions={[
+              ['Answer again', () => setPhase({ at: 'answer', correcting: { replaces: phase.replaces } })],
+              ['Edit my words', () => setPhase({ at: 'answer', correcting: phase })],
+              ['Skip this turn', onNext],
+            ]}
+          />
+        )}
+        {phase.at === 'failed' && phase.code !== 'wrong_language' && (
           <Problem
             title="We couldn’t check that."
             message={`${phase.message} Your words are safe, and nothing was counted.`}
@@ -154,6 +167,7 @@ export function Turn({ sceneId, language, turn, next, onFirst, onNext }: Props) 
                 lang={language.code}
                 turn={turn}
                 correcting={phase.correcting?.transcript}
+                tip={attempts.length && !phase.correcting?.replaces ? mostLost(attempts[attempts.length - 1].judgement.units) : null}
                 replay={script ? null : listenButton}
                 onVoice={clip.stop}
                 onSend={(t) => send(t, phase.correcting?.replaces ?? false)}
@@ -200,12 +214,18 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
   const last = attempts.length - 1
   const { transcript, judgement } = attempts[last]
   const listener = listenerOf(turn)
-  const lost = judgement.units.some((u) => u.status === 'missing' || u.status === 'changed')
+  const lost = mostLost(judgement.units)
 
+  const showReplies = () => replies.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })
+  const showLoadedReply = () => {
+    const top = replies.current?.getBoundingClientRect().top ?? -1
+    // Leave the page alone if they scrolled away while it loaded.
+    if (top >= -1 && top < window.innerHeight) showReplies()
+  }
   useEffect(() => {
     if (!replying) return
     replies.current?.focus({ preventScroll: true })
-    replies.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' })
+    showReplies()
   }, [replying])
 
   const showModel = () => {
@@ -219,22 +239,37 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
   const reply = (i: number, label?: string) => (
     <ReplyCard
       key={i} from={listener} lang={language.code} label={label} autoPlay={i === last}
-      promise={attempts[i].reply} onRetry={() => onReply(i)}
+      promise={attempts[i].reply} onRetry={() => onReply(i)} onShown={i === last ? showLoadedReply : undefined}
     />
   )
 
   return (
     <div className="result">
-      <Bridge judgement={judgement} speaker={turn.speaker} listener={listener} onSettled={() => setSettled(true)} />
+      <Bridge
+        judgement={judgement} speaker={turn.speaker} listener={listener} onSettled={() => setSettled(true)}
+        action={!replying && (
+          <button className="primary big" onClick={() => setReplying(true)}><PlayIcon />Hear what {NAME_MID[listener]} {listener === 'dadi' ? 'understood' : 'says back'}</button>
+        )}
+      />
       <p className="sr-only" role="status">
-        {settled && judgement.units.map((u) => `${u.label}: ${{ intact: 'arrived', changed: 'arrived changed', missing: 'fell', unclear: 'couldn’t tell, not counted' }[u.status]}.`).join(' ')}
+        {settled && judgement.units.map((u) => `${u.label}: ${{ intact: 'arrived', changed: 'something different arrived', missing: 'fell', unclear: 'couldn’t tell, not counted' }[u.status]}.`).join(' ')}
       </p>
       {settled && (
         <>
+          {replying && (
+            <section ref={replies} tabIndex={-1} className={`replies ${last ? 'pair' : ''}`} aria-label={`${NAME[listener]}’s reply`}>
+              <h2>{last ? 'Different words, different answer?' : `${NAME[listener]} only knows what you said.`}</h2>
+              <div className="cards">
+                {last > 0 && reply(0, 'The first time')}
+                {reply(last, last ? 'This time' : undefined)}
+              </div>
+            </section>
+          )}
           <section className={`compare from-${turn.speaker}`} aria-label="What was said">
             <div className="paper sheet original">
               <h2>{NAME[turn.speaker]} said</h2>
               <p lang={turn.speak_lang}>{judgement.source_text}</p>
+              {judgement.source_text_en && <p className="translation" lang="en">{judgement.source_text_en}</p>}
               {turn.speaker === 'dadi' && !language.reviewed && <p className="note">Not yet checked by a native speaker</p>}
             </div>
             <div className="paper sheet yours">
@@ -246,20 +281,8 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
           {judgement.additions.length > 0 && (
             <p className="additions">Possibly not in the original: {judgement.additions.map((a) => `“${a}”`).join(', ')}. This check can be wrong.</p>
           )}
-          {!replying && (
-            <div className="row centre">
-              <button className="primary big" onClick={() => setReplying(true)}><PlayIcon />Hear what {NAME_MID[listener]} {listener === 'dadi' ? 'understood' : 'says back'}</button>
-            </div>
-          )}
           {replying && (
             <>
-              <section ref={replies} tabIndex={-1} className={`replies ${last ? 'pair' : ''}`} aria-label={`${NAME[listener]}’s reply`}>
-                <h2>{last ? 'Different words, different answer?' : `${NAME[listener]} only knows what you said.`}</h2>
-                <div className="cards">
-                  {last > 0 && reply(0, 'The first time')}
-                  {reply(last, last ? 'This time' : undefined)}
-                </div>
-              </section>
               {model?.state === 'loading' && <Waiting>Fetching a model answer…</Waiting>}
               {model?.state === 'error' && <Problem title="The model answer didn’t load." message={model.message} actions={[['Try again', showModel]]} />}
               {model?.state === 'ready' && (
@@ -269,6 +292,7 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
                   {turn.speaker === 'doctor' && !language.reviewed && <p className="note">Machine-translated</p>}
                 </div>
               )}
+              {lost && <Tip category={lost} />}
               <div className="row centre">
                 <button className={lost ? 'primary big' : 'secondary'} onClick={onAgain}>Try this turn again</button>
                 <button className={lost ? 'secondary' : 'primary big'} onClick={onNext}>
@@ -276,6 +300,7 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
                 </button>
                 {!model && <button className="quiet" onClick={showModel}>Show a model answer</button>}
               </div>
+              {lost && next && <p className="hint carry-on">For practice, the next turn carries on as if everything had crossed.</p>}
             </>
           )}
         </>

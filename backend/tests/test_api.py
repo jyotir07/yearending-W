@@ -81,6 +81,7 @@ def fake(monkeypatch, tmp_path):
     new_client = sarvam.new_client
     monkeypatch.setattr(sarvam, "new_client", lambda: new_client(httpx.MockTransport(fake)))
     limits._requests.clear()
+    limits._visits_by_day.clear()
     limits._calls_by_day.clear()
     return fake
 
@@ -239,6 +240,34 @@ def test_forwarded_header_is_only_trusted_behind_a_proxy(client, monkeypatch):
     assert [post_as("1.1.1.1"), post_as("2.2.2.2"), post_as("9.9.9.9, 2.2.2.2")] == [200, 200, 429]
 
 
+def test_visitor_daily_limit_is_per_visitor_and_per_day(client, monkeypatch):
+    monkeypatch.setattr(config, "VISITOR_DAILY_LIMIT", 2)
+    monkeypatch.setattr(config, "PROXY_HOPS", 1)
+    monkeypatch.setattr(limits, "_today", lambda: "2026-12-27")
+
+    def post_as(ip):
+        client.headers["x-forwarded-for"] = ip
+        return post_turn(client, "model-answer", "t1")
+
+    assert [post_as("1.1.1.1").status_code for _ in range(2)] == [200, 200]
+    assert_error(post_as("1.1.1.1"), 429, "visitor_limit")
+    assert post_as("2.2.2.2").status_code == 200
+
+    monkeypatch.setattr(limits, "_today", lambda: "2026-12-28")
+    assert post_as("1.1.1.1").status_code == 200
+    assert limits._visits_by_day == {"2026-12-28": {"1.1.1.1": 1}}
+
+
+def test_throttled_requests_do_not_use_up_the_day(client, monkeypatch):
+    monkeypatch.setattr(config, "RATE_LIMIT_PER_MINUTE", 1)
+    monkeypatch.setattr(config, "VISITOR_DAILY_LIMIT", 2)
+    assert post_turn(client, "model-answer", "t1").status_code == 200
+    for _ in range(3):
+        assert_error(post_turn(client, "model-answer", "t1"), 429, "rate_limited")
+    limits._requests.clear()
+    assert post_turn(client, "model-answer", "t1").status_code == 200
+
+
 def post_turn(client, route, turn_id="t2", lang="hi-IN", **fields):
     return client.post(f"/api/{route}", json={"scene_id": SCENE, "turn_id": turn_id, "lang": lang} | fields)
 
@@ -246,14 +275,17 @@ def post_turn(client, route, turn_id="t2", lang="hi-IN", **fields):
 def test_judge_merges_the_scene_with_the_verdicts(client):
     body = post_turn(client, "judge", "t1", transcript="she stopped").json()
     turn = get_turn(SCENE, "t1")
-    assert set(body) == {"source_text", "units", "additions"}
+    assert set(body) == {"source_text", "source_text_en", "units", "additions"}
     assert body["source_text"] == turn.text["hi-IN"]
+    assert body["source_text_en"] == turn.text["en-IN"]
     assert body["additions"] == []
     assert body["units"] == [
         {"id": u.id, "label": u.label, "category": u.category, "status": "intact", "confidence": 0.9}
         for u in turn.units
     ]
-    assert post_turn(client, "judge", "t2", transcript="x").json()["source_text"].startswith("Thank you")
+    doctor_turn = post_turn(client, "judge", "t2", transcript="x").json()
+    assert doctor_turn["source_text"].startswith("Thank you")
+    assert doctor_turn["source_text_en"] is None
 
 
 def test_judge_failure_is_friendly(client, fake):

@@ -11,7 +11,7 @@ import type { Judgement } from './types.ts'
 export function Scene({ scene, language, onLeave, onAgain }: Choice & { onLeave: () => void; onAgain: () => void }) {
   const { result, reload } = useLoad(() => api.scene(scene.id, language.code))
   const [at, setAt] = useState(0)
-  const [firsts, setFirsts] = useState<Record<string, Judgement>>({})
+  const [tries, setTries] = useState<Record<string, Judgement[]>>({})
   const slot = document.getElementById('top-slot')
 
   if (result.state === 'loading') return <Waiting>Setting the stage…</Waiting>
@@ -22,7 +22,7 @@ export function Scene({ scene, language, onLeave, onAgain }: Choice & { onLeave:
   const { turns, title } = result.value
   const turn = turns[at]
   if (!turn) {
-    return <Ending title={title} firsts={turns.flatMap((t) => firsts[t.id] ?? [])} skipped={turns.length - Object.keys(firsts).length} onAgain={onAgain} onLeave={onLeave} />
+    return <Ending title={title} tries={turns.flatMap((t) => (tries[t.id] ? [tries[t.id]] : []))} skipped={turns.length - Object.keys(tries).length} onAgain={onAgain} onLeave={onLeave} />
   }
 
   return (
@@ -38,7 +38,7 @@ export function Scene({ scene, language, onLeave, onAgain }: Choice & { onLeave:
         language={language}
         turn={turn}
         next={turns[at + 1]}
-        onFirst={(j) => setFirsts((f) => ({ ...f, [turn.id]: j }))}
+        onTries={(judged) => setTries((all) => ({ ...all, [turn.id]: judged }))}
         onNext={() => setAt(at + 1)}
       />
     </>

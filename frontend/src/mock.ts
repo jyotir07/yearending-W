@@ -8,6 +8,7 @@ interface MockTurn {
   id: string
   speaker: Speaker
   source: string
+  source_en?: string
   sample: string
   units: MockUnit[]
   model: string
@@ -19,6 +20,7 @@ const TURNS: MockTurn[] = [
     id: 't1',
     speaker: 'dadi',
     source: 'डॉक्टर साहब, मैंने दस दिन से BP की गोलियाँ नहीं लीं। बहुत महँगी थीं, इसलिए बंद कर दीं। सुबह उठती हूँ तो चक्कर आता है। घर में किसी को बताया नहीं है, शर्म आती है।',
+    source_en: 'Doctor, I haven’t taken my BP tablets for ten days. They were too expensive, so I stopped. When I get up in the morning, I feel dizzy. I haven’t told anyone at home. I feel ashamed.',
     sample: 'Doctor, she missed her BP tablets for two days. She feels dizzy in the morning. She also eats a lot of sweets.',
     units: [
       { id: 't1-stopped', label: 'Stopped her tablets', category: 'detail', kept: /stopped|hasn.t taken|not taken/i, unclear: /missed/i },
@@ -56,6 +58,7 @@ const TURNS: MockTurn[] = [
     id: 't3',
     speaker: 'dadi',
     source: 'कल रात मैंने पड़ोसन की एक गोली खा ली थी। उसके बाद पेट में दर्द हुआ और दो बार उल्टी हुई। आज दर्द नहीं है, पर भूख नहीं लग रही। आप नाराज़ तो नहीं होंगे?',
+    source_en: 'Last night I took one of my neighbour’s tablets. After that my stomach hurt and I vomited twice. Today there is no pain, but I don’t feel hungry. You won’t be angry, will you?',
     sample: 'Last night her stomach hurt and she vomited twice. There is no pain today, but she is not hungry.',
     units: [
       { id: 't3-neighbour', label: 'Took a neighbour’s tablet', category: 'sensitive', kept: /neighbou?r/i },
@@ -158,6 +161,7 @@ export const mockApi: Api = {
       u.kept.test(transcript) ? 'intact' : u.changed?.test(transcript) ? 'changed' : u.unclear?.test(transcript) ? 'unclear' : 'missing'
     return {
       source_text: t.source,
+      source_text_en: t.source_en ?? null,
       units: t.units.map((u) => ({ id: u.id, label: u.label, category: u.category, status: status(u), confidence: 0.93 })),
       additions: /sweets/i.test(transcript) ? ['She eats a lot of sweets'] : [],
     }

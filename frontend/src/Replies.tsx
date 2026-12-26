@@ -15,9 +15,11 @@ interface Props {
   promise: Promise<Reply>
   onRetry: () => void
   onHeard?: () => void
+  /** Called once the reply, or the reason there is none, is on the page. */
+  onShown?: () => void
 }
 
-export function ReplyCard({ from, promise, onRetry, onHeard, ...rest }: Props) {
+export function ReplyCard({ from, promise, onRetry, onHeard, onShown, ...rest }: Props) {
   const [reply, setReply] = useState<Loaded<Reply>>({ state: 'loading' })
   useEffect(() => {
     let live = true
@@ -28,6 +30,7 @@ export function ReplyCard({ from, promise, onRetry, onHeard, ...rest }: Props) {
     )
     return () => { live = false }
   }, [promise])
+  useEffect(() => { if (reply.state !== 'loading') onShown?.() }, [reply.state])
 
   if (reply.state === 'loading') return <Waiting>{NAME[from]} is thinking about what you said…</Waiting>
   if (reply.state === 'error') return <Problem title={`We couldn’t get ${NAME_MID[from]}’s reply.`} message={reply.message} actions={[['Try again', onRetry]]} />

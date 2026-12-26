@@ -182,6 +182,7 @@ textarea { display: block; width: 100%; border: 0; background: none; color: inhe
 .crossing .under.gap { justify-content: flex-end; background: radial-gradient(100% 90% at 50% 100%, #02040b, transparent); }
 .crossing .middle { gap: 0; padding-bottom: 22px; }
 .verdict { display: grid; gap: 10px; justify-items: start; }
+.verdict .primary { padding-inline: 18px; font-size: 1.05rem; }
 .zone { font-weight: 600; color: var(--mist); margin-bottom: 10px; }
 .gap .zone { text-align: center; }
 .nothing { color: var(--mist); }
@@ -195,6 +196,7 @@ textarea { display: block; width: 100%; border: 0; background: none; color: inhe
 .slip.missing::before { background: var(--fibre), linear-gradient(168deg, #e6d9bb, #d2c096); }
 .slip.missing .slip-tag, .slip.changed .slip-tag { color: var(--lost); }
 .slip.missing .slip-tag { color: #96210a; }
+.slip.changed .slip-tag { max-width: 68%; }
 .slip.changed::before { clip-path: polygon(0 -20%, 100% -20%, 100% 34%, 97% 37%, 100% 40%, 100% 130%, 0 130%, 0 40%, 2.4% 37%, 0 34%); border-left: 5px solid var(--lost); animation: redden .3s var(--land) backwards; }
 @keyframes redden { from { border-left-color: transparent; } }
 /* A changed fact arrives torn, its end hanging out of line, with vermilion along the rip. */
@@ -213,7 +215,11 @@ textarea { display: block; width: 100%; border: 0; background: none; color: inhe
 .sheet h2, .replies h2 { font-size: 1.1rem; font-style: italic; margin-bottom: 8px; }
 .sheet > p:not(.note) { font-family: var(--speech); font-size: 1.24rem; line-height: 1.6; }
 .sheet .on-paper { margin-top: 14px; }
+.sheet > .translation:not(.note) { font: 400 1rem/1.5 var(--ui); margin-top: 8px; opacity: .8; }
 .note { font-size: .92rem; }
+.tip { max-width: 58ch; margin: 0 auto; text-align: center; }
+.tip b { color: var(--glow); font-weight: 600; }
+.carry-on { margin: -14px auto 0; text-align: center; }
 .additions { color: var(--mist); text-align: center; max-width: 70ch; margin: -8px auto 0; }
 .replies { scroll-margin-top: 20px; width: 100%; max-width: 860px; margin: 0 auto; }
 .replies.pair { max-width: 1100px; }
