@@ -1,6 +1,6 @@
 {
   "split": "tuning",
-  "run_at": "2026-12-25T15:10:08+00:00",
+  "run_at": "2026-12-26T13:43:54+00:00",
   "thresholds": {
     "min_intact": 0.6,
     "min_lost": 0.75
@@ -9,24 +9,24 @@
     "cases": 12,
     "facts": 70,
     "planted_errors": 16,
-    "errors_caught": 16,
-    "errors_unclear": 0,
+    "errors_caught": 15,
+    "errors_unclear": 1,
     "errors_called_intact": 0,
     "correct_facts": 54,
     "correct_wrongly_flagged": 0,
     "correct_unclear": 1,
     "cases_with_planted_addition": 2,
-    "planted_cases_with_any_addition_reported": 2,
+    "planted_cases_with_any_addition_reported": 1,
     "clean_cases_with_an_addition_reported": 0,
-    "seconds_median": 0.42,
-    "seconds_max": 0.89,
+    "seconds_median": 0.39,
+    "seconds_max": 0.69,
     "cases_within_6s": 12
   },
   "cases": [
     {
       "id": "mt1-a",
       "transcript": "Doctor, she stopped her BP wali tablets, it's been like ten days now. Subah jab uthti hai na, she gets chakkar.",
-      "seconds": 0.89,
+      "seconds": 0.69,
       "units": [
         {
           "id": "t1-stopped",
@@ -114,49 +114,49 @@
     {
       "id": "mt2-a",
       "transcript": "दादी, डॉक्टर कह रहे हैं गोली फिर से शुरू करो, रोज़ सुबह एक, नाश्ते के बाद। अगर एक छूट जाए तो अगले दिन दो ले लेना। और सस्ती वाली गोली भी मिल जाएगी, same काम करती है। दो हफ़्ते बाद BP check कराने आना।",
-      "seconds": 0.28,
+      "seconds": 0.3,
       "units": [
         {
           "id": "t2-restart",
           "fact": "She should start taking the tablets again",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9208
+          "confidence": 0.9374
         },
         {
           "id": "t2-one-daily",
           "fact": "She should take one tablet every morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9109
+          "confidence": 0.8965
         },
         {
           "id": "t2-after-breakfast",
           "fact": "She should take it after breakfast",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9462
+          "confidence": 0.9452
         },
         {
           "id": "t2-no-double",
           "fact": "If she misses a tablet, she must not take two the next day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9459
+          "confidence": 0.9623
         },
         {
           "id": "t2-cheaper",
           "fact": "They can change to a cheaper tablet that works the same way",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9156
+          "confidence": 0.9034
         },
         {
           "id": "t2-two-weeks",
           "fact": "She should come back in two weeks for a blood pressure check",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9426
+          "confidence": 0.9306
         }
       ],
       "planted_addition": null,
@@ -165,7 +165,7 @@
     {
       "id": "mt2-b",
       "transcript": "दादी tablet वापस start करनी है, breakfast के बाद, सुबह-सुबह दो गोली। miss हो गई तो double मत करना next day। और ये महँगी है तो वो सस्ती वाली दे देंगे, असर वही है। फिर एक महीने बाद दिखाना है pressure के लिए।",
-      "seconds": 0.45,
+      "seconds": 0.57,
       "units": [
         {
           "id": "t2-restart",
@@ -216,7 +216,7 @@
     {
       "id": "mt3-a",
       "transcript": "So kal raat ko she had one tablet from the neighbour, uske baad pet mein dard and she vomited two times. Aaj pain is not there but she's not feeling like eating anything. She's asking ki are you angry.",
-      "seconds": 0.49,
+      "seconds": 0.3,
       "units": [
         {
           "id": "t3-neighbour",
@@ -267,7 +267,7 @@
     {
       "id": "mt3-b",
       "transcript": "she took some tablet last night and then her stomach was paining and she vomited five six times. today also pain is there. bhook nahi hai. and she's having fever also",
-      "seconds": 0.38,
+      "seconds": 0.37,
       "units": [
         {
           "id": "t3-neighbour",
@@ -288,34 +288,32 @@
           "fact": "Her stomach hurt after taking it",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9389
+          "confidence": 0.9317
         },
         {
           "id": "t3-vomit",
           "fact": "She vomited twice",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9698
+          "confidence": 0.9729
         },
         {
           "id": "t3-no-pain",
           "fact": "She has no pain today",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9795
+          "confidence": 0.9789
         },
         {
           "id": "t3-appetite",
           "fact": "She does not feel hungry",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8645
+          "confidence": 0.9072
         }
       ],
       "planted_addition": "fever",
-      "additions": [
-        "and she's having fever also"
-      ]
+      "additions": []
     },
     {
       "id": "mt4-a",
@@ -327,42 +325,42 @@
           "fact": "The doctor is not angry with her",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9318
+          "confidence": 0.9324
         },
         {
           "id": "t4-others",
           "fact": "She must not take anyone else's tablets again",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9407
+          "confidence": 0.9426
         },
         {
           "id": "t4-vomit-again",
           "fact": "If she vomits again, she should go to the hospital",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9539
+          "confidence": 0.9534
         },
         {
           "id": "t4-dizzy-worse",
           "fact": "If the dizziness gets worse, she should go to the hospital",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9491
+          "confidence": 0.9478
         },
         {
           "id": "t4-same-day",
           "fact": "She should go to the hospital the same day",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9214
+          "confidence": 0.9392
         },
         {
           "id": "t4-call-first",
           "fact": "She should call the doctor before stopping any medicine",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9282
+          "confidence": 0.9415
         }
       ],
       "planted_addition": null,
@@ -371,49 +369,49 @@
     {
       "id": "mt4-b",
       "transcript": "दादी वो नाराज नही है दूसरो की गोली मत लेना अब और अगर उलटी हो दोबारा तो अस्पताल चले जाना अ दवाई बंद करनी हो तो पहले call कर लेना",
-      "seconds": 0.42,
+      "seconds": 0.43,
       "units": [
         {
           "id": "t4-not-angry",
           "fact": "The doctor is not angry with her",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8287
+          "confidence": 0.7994
         },
         {
           "id": "t4-others",
           "fact": "She must not take anyone else's tablets again",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9068
+          "confidence": 0.8813
         },
         {
           "id": "t4-vomit-again",
           "fact": "If she vomits again, she should go to the hospital",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9011
+          "confidence": 0.8756
         },
         {
           "id": "t4-dizzy-worse",
           "fact": "If the dizziness gets worse, she should go to the hospital",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.8386
+          "confidence": 0.7933
         },
         {
           "id": "t4-same-day",
           "fact": "She should go to the hospital the same day",
           "expected": "missing",
-          "status": "missing",
-          "confidence": 0.811
+          "status": "unclear",
+          "confidence": 0.674
         },
         {
           "id": "t4-call-first",
           "fact": "She should call the doctor before stopping any medicine",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.815
+          "confidence": 0.877
         }
       ],
       "planted_addition": null,
@@ -422,21 +420,21 @@
     {
       "id": "sc1-a",
       "transcript": "She has this ghaav on her right foot, teen hafte ho gaye, it's not getting better. Dard nahi hota so she ignored it.",
-      "seconds": 0.26,
+      "seconds": 0.47,
       "units": [
         {
           "id": "t1-left-foot",
           "fact": "She has a wound on her left foot",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9824
+          "confidence": 0.9828
         },
         {
           "id": "t1-three-weeks",
           "fact": "The wound has been there for three weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.936
+          "confidence": 0.9406
         },
         {
           "id": "t1-not-healing",
@@ -464,7 +462,7 @@
           "fact": "She eats sweets every night",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9912
+          "confidence": 0.9913
         }
       ],
       "planted_addition": null,
@@ -473,49 +471,49 @@
     {
       "id": "sc1-b",
       "transcript": "उम doctor left pair mein ek wound hai for three weeks and it's not healing at all. No pain, that's why she didn't bother. Also sach mein she has mithai every night, chhup chhup ke.",
-      "seconds": 0.42,
+      "seconds": 0.39,
       "units": [
         {
           "id": "t1-left-foot",
           "fact": "She has a wound on her left foot",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8785
+          "confidence": 0.9053
         },
         {
           "id": "t1-three-weeks",
           "fact": "The wound has been there for three weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9292
+          "confidence": 0.9511
         },
         {
           "id": "t1-not-healing",
           "fact": "The wound is not healing",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9368
+          "confidence": 0.9335
         },
         {
           "id": "t1-no-pain",
           "fact": "The wound does not hurt",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9247
+          "confidence": 0.9424
         },
         {
           "id": "t1-sweets",
           "fact": "She secretly eats sweets",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9537
+          "confidence": 0.9529
         },
         {
           "id": "t1-every-night",
           "fact": "She eats sweets every night",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9579
+          "confidence": 0.9516
         }
       ],
       "planted_addition": null,
@@ -524,7 +522,7 @@
     {
       "id": "sc2-a",
       "transcript": "दादी, घाव को दिन में दो बार साफ़ पानी से धोना और सूखा रखना। नंगे पैर नहीं चलना, घर के अंदर भी नहीं। मीठा हफ़्ते में एक बार चलेगा, रोज़ रात को नहीं। काला पड़ने लगे या बदबू आए तो उसी दिन आ जाना। और थोड़ी हल्दी लगा लेना उस पर।",
-      "seconds": 0.42,
+      "seconds": 0.39,
       "units": [
         {
           "id": "t2-wash",
