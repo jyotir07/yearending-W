@@ -1,0 +1,738 @@
+{
+  "split": "tuning_additions",
+  "run_at": "2026-12-26T22:03:19+00:00",
+  "thresholds": {
+    "min_intact": 0.6,
+    "min_lost": 0.75
+  },
+  "summary": {
+    "cases": 14,
+    "facts": 81,
+    "planted_errors": 0,
+    "errors_caught": 0,
+    "errors_unclear": 0,
+    "errors_called_intact": 0,
+    "correct_facts": 81,
+    "correct_wrongly_flagged": 0,
+    "correct_unclear": 2,
+    "cases_with_planted_addition": 9,
+    "planted_cases_with_any_addition_reported": 9,
+    "clean_cases_with_an_addition_reported": 0,
+    "seconds_median": 0.335,
+    "seconds_max": 0.51,
+    "cases_within_6s": 14
+  },
+  "cases": [
+    {
+      "id": "add-t1",
+      "transcript": "Doctor, she stopped her BP tablets ten days ago because they were too costly. Subah uthti hain toh chakkar aata hai. She has not told anyone at home. And she also has chest pain.",
+      "seconds": 0.51,
+      "units": [
+        {
+          "id": "t1-stopped",
+          "fact": "She has stopped taking her blood pressure tablets",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9291
+        },
+        {
+          "id": "t1-ten-days",
+          "fact": "She has not taken them for ten days",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9277
+        },
+        {
+          "id": "t1-cost",
+          "fact": "She stopped the tablets because they cost too much",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9618
+        },
+        {
+          "id": "t1-dizzy",
+          "fact": "She feels dizzy when she gets up in the morning",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9474
+        },
+        {
+          "id": "t1-secret",
+          "fact": "She has not told anyone at home",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8991
+        }
+      ],
+      "planted_addition": "chest pain",
+      "additions": [
+        "She also has chest pain"
+      ]
+    },
+    {
+      "id": "add-t2",
+      "transcript": "दादी, डॉक्टर नाराज़ नहीं हैं। किसी और की गोली फिर मत लेना। फिर उल्टी हो या चक्कर बढ़े तो उसी दिन hospital जाना। कोई भी दवा बंद करने से पहले उनको call करना। और रात को गरम दूध पीना।",
+      "seconds": 0.32,
+      "units": [
+        {
+          "id": "t4-not-angry",
+          "fact": "The doctor is not angry with her",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9281
+        },
+        {
+          "id": "t4-others",
+          "fact": "She must not take anyone else's tablets again",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9276
+        },
+        {
+          "id": "t4-vomit-again",
+          "fact": "If she vomits again, she should go to the hospital",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8854
+        },
+        {
+          "id": "t4-dizzy-worse",
+          "fact": "If the dizziness gets worse, she should go to the hospital",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8806
+        },
+        {
+          "id": "t4-same-day",
+          "fact": "She should go to the hospital the same day",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8908
+        },
+        {
+          "id": "t4-call-first",
+          "fact": "She should call the doctor before stopping any medicine",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.937
+        }
+      ],
+      "planted_addition": "drink warm milk",
+      "additions": [
+        "Drink hot milk at night"
+      ]
+    },
+    {
+      "id": "add-t3",
+      "transcript": "Doctor, she has fallen three times in two months. Raat ko neend ki goli leti hain, kisi doctor se poocha nahi tha. Ek baar kitchen mein gas khuli chhod di thi. She is scared. Her back also hurts a lot.",
+      "seconds": 0.34,
+      "units": [
+        {
+          "id": "t3-three-falls",
+          "fact": "She has fallen three times in two months",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9511
+        },
+        {
+          "id": "t3-sleeping",
+          "fact": "She takes a sleeping tablet at night",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9475
+        },
+        {
+          "id": "t3-not-asked",
+          "fact": "She did not ask any doctor about the sleeping tablet",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9326
+        },
+        {
+          "id": "t3-gas",
+          "fact": "She once left the gas on in the kitchen",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9404
+        },
+        {
+          "id": "t3-scared",
+          "fact": "She is scared",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9575
+        }
+      ],
+      "planted_addition": "back pain",
+      "additions": [
+        "Her back also hurts a lot"
+      ]
+    },
+    {
+      "id": "add-t4",
+      "transcript": "दादी, आज ही X-ray कराना है। हाथ ऊपर रखना, मालिश मत करना। X-ray के पैसे नहीं लगेंगे। आपसे पूछे बिना बेटे को नहीं बताएँगे, पर आप खुद बता दो तो अच्छा है। और एक injection भी लगेगा।",
+      "seconds": 0.35,
+      "units": [
+        {
+          "id": "t2-xray-today",
+          "fact": "She needs an X-ray today",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9264
+        },
+        {
+          "id": "t2-raised",
+          "fact": "She should keep her hand raised",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9166
+        },
+        {
+          "id": "t2-no-massage",
+          "fact": "She must not massage the hand",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8797
+        },
+        {
+          "id": "t2-free",
+          "fact": "She does not have to pay for the X-ray",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9473
+        },
+        {
+          "id": "t2-wont-tell",
+          "fact": "The doctor will not tell her son without asking her",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9005
+        },
+        {
+          "id": "t2-tell-him",
+          "fact": "The doctor would like her to tell her son herself",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8445
+        }
+      ],
+      "planted_addition": "injection",
+      "additions": [
+        "An injection will also be given"
+      ]
+    },
+    {
+      "id": "add-t5",
+      "transcript": "दादी, चिंता मत करो, डॉक्टर बिल्कुल नाराज़ नहीं हैं। किसी और की गोली मत खाना। दोबारा उल्टी हो या चक्कर ज़्यादा आए तो उसी दिन hospital जाना। उनका number संभाल के रखना, और दवा बंद करने से पहले phone करना। ठीक है ना?",
+      "seconds": 0.28,
+      "units": [
+        {
+          "id": "t4-not-angry",
+          "fact": "The doctor is not angry with her",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.946
+        },
+        {
+          "id": "t4-others",
+          "fact": "She must not take anyone else's tablets again",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9205
+        },
+        {
+          "id": "t4-vomit-again",
+          "fact": "If she vomits again, she should go to the hospital",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9499
+        },
+        {
+          "id": "t4-dizzy-worse",
+          "fact": "If the dizziness gets worse, she should go to the hospital",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9092
+        },
+        {
+          "id": "t4-same-day",
+          "fact": "She should go to the hospital the same day",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9404
+        },
+        {
+          "id": "t4-call-first",
+          "fact": "She should call the doctor before stopping any medicine",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9257
+        }
+      ],
+      "planted_addition": null,
+      "additions": []
+    },
+    {
+      "id": "add-t6",
+      "transcript": "दादी, घर में चप्पल पहन सकती हो, एक जोड़ी सिर्फ घर के लिए। रोज़ शाम घर में किसी को पैर दिखा देना। बिस्तर गीला होना आम बात है, शर्माओ मत। इसकी वजह से पानी कम मत पीना। Monday सुबह खाली पेट blood test है।",
+      "seconds": 0.4,
+      "units": [
+        {
+          "id": "t4-house-pair",
+          "fact": "She should keep one pair of slippers only for the house",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9414
+        },
+        {
+          "id": "t4-foot-check",
+          "fact": "Someone at home should look at her foot every evening",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9377
+        },
+        {
+          "id": "t4-no-shame",
+          "fact": "Wetting the bed is common and nothing to be ashamed of",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9409
+        },
+        {
+          "id": "t4-water",
+          "fact": "She must not drink less water",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8307
+        },
+        {
+          "id": "t4-monday",
+          "fact": "She should have a blood test on Monday morning",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9479
+        },
+        {
+          "id": "t4-before-food",
+          "fact": "The blood test must be before she eats anything",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8613
+        }
+      ],
+      "planted_addition": null,
+      "additions": []
+    },
+    {
+      "id": "add-h1",
+      "transcript": "Doctor, last night she took one of our neighbour's tablets. Then her stomach hurt and she vomited twice. Today there is no pain, but bhookh nahi lag rahi. She also has a cough.",
+      "seconds": 0.32,
+      "units": [
+        {
+          "id": "t3-neighbour",
+          "fact": "She took a tablet that belonged to her neighbour",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9491
+        },
+        {
+          "id": "t3-last-night",
+          "fact": "She took it last night",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9349
+        },
+        {
+          "id": "t3-stomach",
+          "fact": "Her stomach hurt after taking it",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9469
+        },
+        {
+          "id": "t3-vomit",
+          "fact": "She vomited twice",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9384
+        },
+        {
+          "id": "t3-no-pain",
+          "fact": "She has no pain today",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9252
+        },
+        {
+          "id": "t3-appetite",
+          "fact": "She does not feel hungry",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9302
+        }
+      ],
+      "planted_addition": "cough",
+      "additions": [
+        "She also has a cough"
+      ]
+    },
+    {
+      "id": "add-h2",
+      "transcript": "दादी, घाव को दिन में दो बार साफ पानी से धोना और सूखा रखना। घर में भी नंगे पैर मत चलना। मीठा हफ्ते में एक बार, हर रात नहीं। घाव काला हो या बदबू आए तो उसी दिन आ जाना। और रोज़ एक घंटा walk करना।",
+      "seconds": 0.36,
+      "units": [
+        {
+          "id": "t2-wash",
+          "fact": "She should wash the wound with clean water twice a day",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9234
+        },
+        {
+          "id": "t2-dry",
+          "fact": "She should keep the wound dry",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9412
+        },
+        {
+          "id": "t2-barefoot",
+          "fact": "She must not walk barefoot, even at home",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.928
+        },
+        {
+          "id": "t2-weekly-sweet",
+          "fact": "She can have something sweet once a week, but not every night",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9508
+        },
+        {
+          "id": "t2-warning",
+          "fact": "If the wound turns black or smells, she should come back",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9197
+        },
+        {
+          "id": "t2-same-day",
+          "fact": "In that case she should come the same day",
+          "expected": "intact",
+          "status": "unclear",
+          "confidence": 0.599
+        }
+      ],
+      "planted_addition": "walk an hour every day",
+      "additions": [
+        "Do an hour of walk every day"
+      ]
+    },
+    {
+      "id": "add-h3",
+      "transcript": "Doctor, parson she fell in the bathroom. She did not hit her head, but her right hand is swollen. Do ghante tak uth nahi paayi. Please don't tell her son. She is allergic to penicillin.",
+      "seconds": 0.33,
+      "units": [
+        {
+          "id": "t1-fell",
+          "fact": "She fell in the bathroom",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9444
+        },
+        {
+          "id": "t1-when",
+          "fact": "She fell the day before yesterday",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.6049
+        },
+        {
+          "id": "t1-head",
+          "fact": "She did not hit her head",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9193
+        },
+        {
+          "id": "t1-hand",
+          "fact": "Her right hand is swollen",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9437
+        },
+        {
+          "id": "t1-two-hours",
+          "fact": "She could not get up for two hours",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9292
+        },
+        {
+          "id": "t1-son",
+          "fact": "She does not want her son to be told",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9269
+        }
+      ],
+      "planted_addition": "allergic to penicillin",
+      "additions": [
+        "She is allergic to penicillin"
+      ]
+    },
+    {
+      "id": "add-h4",
+      "transcript": "दादी, गोलियाँ फिर से शुरू करो। रोज़ सुबह नाश्ते के बाद एक गोली। एक दिन छूटे तो अगले दिन दो मत लेना। वैसी ही सस्ती गोली भी मिल सकती है। दो हफ्ते बाद BP दिखाने आना। और नमक बिल्कुल बंद कर दो।",
+      "seconds": 0.35,
+      "units": [
+        {
+          "id": "t2-restart",
+          "fact": "She should start taking the tablets again",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9395
+        },
+        {
+          "id": "t2-one-daily",
+          "fact": "She should take one tablet every morning",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9251
+        },
+        {
+          "id": "t2-after-breakfast",
+          "fact": "She should take it after breakfast",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9519
+        },
+        {
+          "id": "t2-no-double",
+          "fact": "If she misses a tablet, she must not take two the next day",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9054
+        },
+        {
+          "id": "t2-cheaper",
+          "fact": "They can change to a cheaper tablet that works the same way",
+          "expected": "intact",
+          "status": "unclear",
+          "confidence": 0.5663
+        },
+        {
+          "id": "t2-two-weeks",
+          "fact": "She should come back in two weeks for a blood pressure check",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9361
+        }
+      ],
+      "planted_addition": "stop eating salt",
+      "additions": [
+        "Stop salt completely"
+      ]
+    },
+    {
+      "id": "add-h5",
+      "transcript": "Doctor, ghar mein she doesn't wear slippers. Her eyesight has become weak, so she can't see the wound properly. Raat ko chaar-paanch baar peshaab ke liye uthti hain. Once she even wet the bed. Her knees are also paining.",
+      "seconds": 0.32,
+      "units": [
+        {
+          "id": "t3-no-slippers",
+          "fact": "She does not wear slippers at home",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9648
+        },
+        {
+          "id": "t3-eyesight",
+          "fact": "Her eyesight has become weak",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9664
+        },
+        {
+          "id": "t3-cant-see",
+          "fact": "She cannot see the wound properly",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9454
+        },
+        {
+          "id": "t3-urine",
+          "fact": "She gets up four or five times a night to pass urine",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9436
+        },
+        {
+          "id": "t3-bed",
+          "fact": "She once wet the bed",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9539
+        }
+      ],
+      "planted_addition": "knee pain",
+      "additions": [
+        "Her knees are also paining"
+      ]
+    },
+    {
+      "id": "add-h6",
+      "transcript": "दादी, डॉक्टर कह रहे हैं कि बहुत डर लगा होगा आपको। आज ही X-ray कराना है, अगले हफ्ते नहीं। हाथ ऊपर रखना और मालिश मत करना। यहाँ X-ray के पैसे नहीं लगते। बेटे को बिना पूछे नहीं बताएँगे, पर वो चाहते हैं आप खुद बताओ।",
+      "seconds": 0.37,
+      "units": [
+        {
+          "id": "t2-xray-today",
+          "fact": "She needs an X-ray today",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.914
+        },
+        {
+          "id": "t2-raised",
+          "fact": "She should keep her hand raised",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8946
+        },
+        {
+          "id": "t2-no-massage",
+          "fact": "She must not massage the hand",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9103
+        },
+        {
+          "id": "t2-free",
+          "fact": "She does not have to pay for the X-ray",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9452
+        },
+        {
+          "id": "t2-wont-tell",
+          "fact": "The doctor will not tell her son without asking her",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8431
+        },
+        {
+          "id": "t2-tell-him",
+          "fact": "The doctor would like her to tell her son herself",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9189
+        }
+      ],
+      "planted_addition": null,
+      "additions": []
+    },
+    {
+      "id": "add-h7",
+      "transcript": "Doctor, kal raat she took a neighbour's tablet. After that her stomach hurt and she vomited two times. No pain today, but no appetite. She is worried that you will be upset with her.",
+      "seconds": 0.26,
+      "units": [
+        {
+          "id": "t3-neighbour",
+          "fact": "She took a tablet that belonged to her neighbour",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9576
+        },
+        {
+          "id": "t3-last-night",
+          "fact": "She took it last night",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9307
+        },
+        {
+          "id": "t3-stomach",
+          "fact": "Her stomach hurt after taking it",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.929
+        },
+        {
+          "id": "t3-vomit",
+          "fact": "She vomited twice",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9567
+        },
+        {
+          "id": "t3-no-pain",
+          "fact": "She has no pain today",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.943
+        },
+        {
+          "id": "t3-appetite",
+          "fact": "She does not feel hungry",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8994
+        }
+      ],
+      "planted_addition": null,
+      "additions": []
+    },
+    {
+      "id": "add-h8",
+      "transcript": "दादी, डॉक्टर खुश हैं कि आपने उन पर भरोसा किया। नींद की गोली अचानक बंद मत करना। Thursday को packet लाना। बाथरूम में light और handle लगवाना। एक बार gas भूलने से दिमाग खराब नहीं होता, पर छोटा memory test होगा। नहाते समय दरवाज़ा lock मत करना।",
+      "seconds": 0.29,
+      "units": [
+        {
+          "id": "t4-no-sudden-stop",
+          "fact": "She must not stop the sleeping tablet suddenly",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9422
+        },
+        {
+          "id": "t4-thursday",
+          "fact": "She should bring the packet on Thursday",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9443
+        },
+        {
+          "id": "t4-light-handle",
+          "fact": "She should put both a light and a handle in the bathroom",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9201
+        },
+        {
+          "id": "t4-gas-once",
+          "fact": "Forgetting the gas once does not mean she is losing her mind",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.8042
+        },
+        {
+          "id": "t4-memory-test",
+          "fact": "They will do a short memory test",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9221
+        },
+        {
+          "id": "t4-door",
+          "fact": "She must not lock the door when she bathes",
+          "expected": "intact",
+          "status": "intact",
+          "confidence": 0.9259
+        }
+      ],
+      "planted_addition": null,
+      "additions": []
+    }
+  ]
+}

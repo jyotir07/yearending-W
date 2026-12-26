@@ -124,7 +124,7 @@ def test_only_new_claims_are_additions():
     assert run(FakeSarvam(claims=claims))["additions"] == ["has fever"]
 
 
-@pytest.mark.parametrize("said, unrelated", [(0.1, 0.9), (0.95, 0.4)])
+@pytest.mark.parametrize("said, unrelated", [(0.1, 0.9), (0.95, 0.1)])
 def test_unconfirmed_addition_is_dropped(said, unrelated):
     fake = FakeSarvam(claims=[("has fever", "new")], said=said, unrelated=unrelated)
     assert run(fake)["additions"] == []

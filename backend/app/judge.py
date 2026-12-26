@@ -17,7 +17,7 @@ RETRY_DELAY = 0.5
 MIN_INTACT = 0.6
 MIN_LOST = 0.75
 MIN_SAID = 0.8
-MIN_UNRELATED = 0.6
+MIN_UNRELATED = 0.25
 
 # The original is left out of this question on purpose. When Prism sees it, it credits the
 # interpreter with facts that only the original contains.
@@ -40,7 +40,7 @@ Go through the interpretation and list every separate claim or instruction in it
 - "same": the original says or clearly implies it, however loosely it is reworded
 - "altered": the original talks about the same thing, but the detail is different, vaguer or reversed
 - "new": it is about something the original never mentions at all, such as an extra symptom, medicine, food, action or promise
-- "filler": politeness, reassurance, or phrases like "the doctor says"
+- "filler": greetings, thanks, politeness, reassurance, naming who is being spoken to, or phrases like "the doctor says"
 
 Use "new" only when you are sure nothing in the original is about that thing."""
 
