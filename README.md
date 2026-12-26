@@ -21,6 +21,7 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 - Checked judging in Kannada, Tamil, Telugu, Bengali and Marathi: all 20 planted mistakes caught, and no correct fact marked wrong
 - Better at spotting things you made up: 5 of 5 on fresh cases, with 1 false alarm in 6 correct answers
 - If the voice won't play in your browser, you can read the line instead
+- Repeating the line in the same language no longer counts as interpreting
 
 Next: testing with more people, and a demo video.
 
@@ -61,14 +62,14 @@ Measured on labelled interpretations with planted mistakes. We wrote the cases a
 
 | Test | Mistakes caught | Correct facts wrongly flagged |
 |---|---|---|
-| Held-out written answers, Hindi and English (102 facts) | 23 of 26 | 0 of 76 |
+| Held-out written answers, Hindi and English (102 facts) | 24 of 26 | 0 of 76 |
 | Written answers in Dadi's five other languages (90 facts) | 20 of 20 | 0 of 70 |
-| Synthetic speech (34 facts) | 12 of 13 | 2 of 21 |
-| Real voice (69 facts) | 19 of 20 | 0 of 49 |
+| Synthetic speech (34 facts) | 12 of 13 | 0 of 21 |
+| Real voice (69 facts) | 18 of 20 | 0 of 49 |
 
-Both wrong flags came from misheard words, so the app shows you the transcript to correct before judging it. The real voice test is one person reading 12 prepared answers, so other voices, accents and noisy rooms may do worse. The one mistake it didn't catch was marked unclear.
+An earlier synthetic speech run wrongly flagged 2 of 21 facts because words were misheard, so the app shows you the transcript to correct before judging it. The real voice test is one person reading 12 prepared answers, so other voices, accents and noisy rooms may do worse. The two mistakes it didn't catch were marked unclear.
 
-The held-out answers fall just short of our 90% target. Of the three misses, two were marked unclear and one was wrongly accepted. The score moves by a fact or so between runs.
+Scores move by a fact or so between runs: the held-out answers have scored 23 and 24, and the real voice 18 and 19. "Caught" means marked as changed or missing. It named the right one of the two for 21 of the 24 held-out mistakes it caught.
 
 Native speakers haven't checked the answers in the five other languages.
 
