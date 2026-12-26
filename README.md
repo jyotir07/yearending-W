@@ -10,7 +10,7 @@ Practise interpreting between your grandparent and their doctor.
 
 **[Try it live](https://dubhashi-uey2.onrender.com)**. It runs on a free server, so the first visit can take up to a minute to wake.
 
-![A turn in Dubhashi: four facts reach Dadi, one falls into the gap, and "do not take two if you miss one" arrives changed](docs/turn.png)
+![A turn in Dubhashi: four facts reach Dadi, one falls into the gap, and "do not take two if you miss one" arrives as something different](docs/turn.png)
 
 Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md](PROJECT.md).
 
@@ -22,6 +22,7 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 - Better at spotting things you made up: 5 of 5 on fresh cases, with 1 false alarm in 6 correct answers
 - If the voice won't play in your browser, you can read the line instead
 - Repeating the line in the same language no longer counts as interpreting
+- After a mistake you get one tip, and the ending shows how much your retries improved
 
 Next: testing with more people, and a demo video.
 
