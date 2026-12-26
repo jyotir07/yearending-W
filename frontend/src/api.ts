@@ -4,6 +4,14 @@ export const MOCK = import.meta.env.VITE_MOCK === '1'
 
 const TIMEOUT_MS = 45_000
 
+class ServerError extends Error {
+  code?: string
+  constructor(message: string, code?: string) {
+    super(message)
+    this.code = code
+  }
+}
+
 const unreachable = (e: unknown): never => {
   if (e instanceof DOMException && e.name === 'TimeoutError') {
     throw new Error('This is taking too long, so we stopped waiting.')
@@ -15,7 +23,7 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
   const res = await fetch(path, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) }).catch(unreachable)
   if (!res.ok) {
     const body = await res.json().catch(() => null)
-    throw new Error(body?.error?.message ?? 'The server isn’t answering properly. Please try again in a moment.')
+    throw new ServerError(body?.error?.message ?? 'The server isn’t answering properly. Please try again in a moment.', body?.error?.code)
   }
   return res
 }
@@ -57,4 +65,5 @@ const http: Api = {
 
 export const api: Api = MOCK ? (await import('./mock.ts')).mockApi : http
 
+export const codeOf = (e: unknown) => (e instanceof ServerError ? e.code : undefined)
 export const messageOf = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong.')

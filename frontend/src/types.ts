@@ -16,7 +16,7 @@ export interface TurnInfo {
 export interface SceneInfo { id: string; title: string; turns: TurnInfo[] }
 
 export interface JudgedUnit { id: string; label: string; category: Category; status: Status; confidence: number }
-export interface Judgement { source_text: string; units: JudgedUnit[]; additions: string[] }
+export interface Judgement { source_text: string; source_text_en: string | null; units: JudgedUnit[]; additions: string[] }
 export interface Reply { speaker: Speaker; text: string; text_en: string; audio_base64: string | null }
 
 export interface Attempt { transcript: string; judgement: Judgement; reply: Promise<Reply> }
