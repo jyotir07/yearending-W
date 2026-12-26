@@ -145,7 +145,8 @@ async def _find_additions(
 
 async def _list_new_claims(client: httpx.AsyncClient, source_text: str, transcript: str) -> list[str]:
     body = {
-        "model": "sarvam-105b",
+        # Plain sarvam-105b sometimes fills the answer with "..." until it hits max_tokens.
+        "model": "sarvam-105b-conversations",
         "messages": [
             {"role": "system", "content": CLAIMS_PROMPT},
             {"role": "user", "content": f"Original:\n{source_text}\n\nInterpretation:\n{transcript}"},
