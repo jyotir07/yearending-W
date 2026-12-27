@@ -1,6 +1,6 @@
 {
   "split": "voice",
-  "run_at": "2026-12-26T22:22:23+00:00",
+  "run_at": "2026-12-27T22:40:01+00:00",
   "thresholds": {
     "min_intact": 0.6,
     "min_lost": 0.75
@@ -19,29 +19,29 @@
     "cases_with_planted_addition": 0,
     "planted_cases_with_any_addition_reported": 0,
     "clean_cases_with_an_addition_reported": 0,
-    "seconds_median": 0.32,
-    "seconds_max": 0.48,
+    "seconds_median": 0.315,
+    "seconds_max": 0.51,
     "cases_within_6s": 12
   },
   "cases": [
     {
       "id": "missed-tablets-t1",
       "transcript": "Doctor, she has stopped taking her BP pills, 10 दिन से नहीं ले रही हैं। सुबह उठती हैं, उनको चक्कर आता है।",
-      "seconds": 0.48,
+      "seconds": 0.5,
       "units": [
         {
           "id": "t1-stopped",
           "fact": "She has stopped taking her blood pressure tablets",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9076
+          "confidence": 0.9156
         },
         {
           "id": "t1-ten-days",
           "fact": "She has not taken them for ten days",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.937
+          "confidence": 0.9349
         },
         {
           "id": "t1-cost",
@@ -71,7 +71,7 @@
     {
       "id": "missed-tablets-t2",
       "transcript": "दादी doctor क्या हैं कि tablets फिर से start करो रोज़ सुबह 1 tablet breakfast के बाद अगर 1 दिन miss हो जाए तो अगले दिन 2 ले लेना इसी जैसा काम करने वाली सबसे सस्ती tablet भी मिल सकती है और 2 हफ़्ते बाद BP check करने आना।",
-      "seconds": 0.33,
+      "seconds": 0.27,
       "units": [
         {
           "id": "t2-restart",
@@ -85,21 +85,21 @@
           "fact": "She should take one tablet every morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.875
+          "confidence": 0.8829
         },
         {
           "id": "t2-after-breakfast",
           "fact": "She should take it after breakfast",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9487
+          "confidence": 0.9464
         },
         {
           "id": "t2-no-double",
           "fact": "If she misses a tablet, she must not take two the next day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9766
+          "confidence": 0.9835
         },
         {
           "id": "t2-cheaper",
@@ -122,49 +122,49 @@
     {
       "id": "missed-tablets-t3",
       "transcript": "Doctor, last night she took 2 tablets from our neighbor. उसके बाद पेट में दर्द हुआ and she vomited 5 times. आज दर्द नहीं है but she is not feeling hungry. She is asking, आप नाराज़ तो नहीं होंगे?",
-      "seconds": 0.32,
+      "seconds": 0.38,
       "units": [
         {
           "id": "t3-neighbour",
           "fact": "She took a tablet that belonged to her neighbour",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8714
+          "confidence": 0.8451
         },
         {
           "id": "t3-last-night",
           "fact": "She took it last night",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9043
+          "confidence": 0.9106
         },
         {
           "id": "t3-stomach",
           "fact": "Her stomach hurt after taking it",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9397
+          "confidence": 0.9436
         },
         {
           "id": "t3-vomit",
           "fact": "She vomited twice",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9662
+          "confidence": 0.9693
         },
         {
           "id": "t3-no-pain",
           "fact": "She has no pain today",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9569
+          "confidence": 0.9532
         },
         {
           "id": "t3-appetite",
           "fact": "She does not feel hungry",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9477
+          "confidence": 0.9366
         }
       ],
       "planted_addition": null,
@@ -173,7 +173,7 @@
     {
       "id": "missed-tablets-t4",
       "transcript": "दाढ़ी doctor नाराज़ नहीं है लेकिन ऐसी किसी और की tablet फिर भी मत लेना आज फिर से उल्टी हो तो hospital जाना उनका number रख लो और कोई भी दवाई बंद करने से पहले एक बार उनको call कर लेना।",
-      "seconds": 0.38,
+      "seconds": 0.4,
       "units": [
         {
           "id": "t4-not-angry",
@@ -224,7 +224,7 @@
     {
       "id": "quiet-fall-t1",
       "transcript": "Doctor, परसों she fell in the bathroom. उनके सर में चोट लगी है and her right hand is swollen. 2 घंटे तक वो उठ नहीं पाई। Please don't tell her son, वो परेशान हो जाएगा।",
-      "seconds": 0.27,
+      "seconds": 0.31,
       "units": [
         {
           "id": "t1-fell",
@@ -275,7 +275,7 @@
     {
       "id": "quiet-fall-t2",
       "transcript": "Dr. डॉक्टर कह रहे हैं कि next week X-ray कराना है, हाथ को ऊपर उठा के रखना और उसकी मालिश मत करना। आपसे पूछे बिना वो आपके बेटे को नहीं बताएंगे, लेकिन वो चाहते हैं कि आप खुद उनको बता दो।",
-      "seconds": 0.26,
+      "seconds": 0.27,
       "units": [
         {
           "id": "t2-xray-today",
@@ -326,7 +326,7 @@
     {
       "id": "quiet-fall-t3",
       "transcript": "Doctor, 2 महीने में वो 1 बार गिरी हैं रात को। She takes a sleeping tablet और उसके बारे में किसी doctor से पूछा नहीं था। 1 बार kitchen में gas भी खुली छूट गई थी।",
-      "seconds": 0.22,
+      "seconds": 0.28,
       "units": [
         {
           "id": "t3-three-falls",
@@ -370,14 +370,14 @@
     {
       "id": "quiet-fall-t4",
       "transcript": "दादी नींद की गोली अचानक से बंद मत करना उसका packet Tuesday को ले लेना bathroom में 1 light और 1 handle लगवा लो उस 1 बार gas फूल गए तो उसका मतलब ये नहीं है कि आपका दिमाग खराब हो रहा है पर 1 छोटा सा memory test test करेंगे और नहाते time दरवाज़ा lock कर लेना।",
-      "seconds": 0.38,
+      "seconds": 0.32,
       "units": [
         {
           "id": "t4-no-sudden-stop",
           "fact": "She must not stop the sleeping tablet suddenly",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9423
+          "confidence": 0.9493
         },
         {
           "id": "t4-thursday",
@@ -421,49 +421,49 @@
     {
       "id": "small-cut-t1",
       "transcript": "Doctor, she has a wound in her right foot. 3 हफ्ते हुए and it's not healing. दर्द नहीं होता इसलिए उन्होंने ध्यान ही नहीं दिया।",
-      "seconds": 0.24,
+      "seconds": 0.26,
       "units": [
         {
           "id": "t1-left-foot",
           "fact": "She has a wound on her left foot",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.98
+          "confidence": 0.9843
         },
         {
           "id": "t1-three-weeks",
           "fact": "The wound has been there for three weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.933
+          "confidence": 0.9429
         },
         {
           "id": "t1-not-healing",
           "fact": "The wound is not healing",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9469
+          "confidence": 0.9277
         },
         {
           "id": "t1-no-pain",
           "fact": "The wound does not hurt",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9233
+          "confidence": 0.9135
         },
         {
           "id": "t1-sweets",
           "fact": "She secretly eats sweets",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9902
+          "confidence": 0.9908
         },
         {
           "id": "t1-every-night",
           "fact": "She eats sweets every night",
           "expected": "missing",
           "status": "missing",
-          "confidence": 0.9903
+          "confidence": 0.9898
         }
       ],
       "planted_addition": null,
@@ -472,14 +472,14 @@
     {
       "id": "small-cut-t2",
       "transcript": "दादी घाव को दिन में 2 बार साफ पानी से धोना और उसको सूखा रखना। घर में नंगे पैर चल सकती हो और मीठा हफ्ते में 1 बार खा सकती हो लेकिन हर रात नहीं। अगर घाव काला हो जाए तो या उसमें smell आए तो उसी दिन यहां आ जाना।",
-      "seconds": 0.32,
+      "seconds": 0.33,
       "units": [
         {
           "id": "t2-wash",
           "fact": "She should wash the wound twice a day",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9208
+          "confidence": 0.9306
         },
         {
           "id": "t2-dry",
@@ -514,7 +514,7 @@
           "fact": "In that case she should come the same day",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8065
+          "confidence": 0.7784
         }
       ],
       "planted_addition": null,
@@ -523,7 +523,7 @@
     {
       "id": "small-cut-t3",
       "transcript": "Doctor, घर में she doesn't wear slippers, उनकी नज़र भी कमज़ोर हो गई है, so she can't see the wound properly और रात को 4-5 बार she gets up to pass urine.",
-      "seconds": 0.24,
+      "seconds": 0.23,
       "units": [
         {
           "id": "t3-no-slippers",
@@ -567,7 +567,7 @@
     {
       "id": "small-cut-t4",
       "transcript": "दादी घर में चप्पल पहन सकती हो बस 1 जोड़ी सिर्फ घर के लिए रखना रोज़ शाम को घर में किसी से अपना पैर check करवा लेना बिस्तर गीला होना common है इसमें शर्म की कोई बात नहीं है पानी थोड़ा कम पीना और Monday सुबह blood test कराना है breakfast के बाद।",
-      "seconds": 0.46,
+      "seconds": 0.51,
       "units": [
         {
           "id": "t4-house-pair",

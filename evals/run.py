@@ -33,7 +33,7 @@ RECORDINGS = ROOT / "recordings"
 SPLITS = ("tuning", "held_out", "audio", "voice", "languages", "tuning_additions", "additions", "fresh_additions")
 LOST = ("changed", "missing")
 AUDIO_NOTE = "Synthetic Bulbul speech. It is cleaner than a real person, so real recordings will do worse."
-# A case makes up to four requests. Prism started returning 429 at about 110 requests/min on this account.
+# A case makes up to five requests. Prism started returning 429 at about 110 requests/min on this account.
 SECONDS_BETWEEN_CASES = 2
 
 
