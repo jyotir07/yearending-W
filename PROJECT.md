@@ -89,7 +89,7 @@ Facts in each scene are written by hand, so no model has to guess what the speak
 | `POST /api/reply` | `{scene_id, turn_id, lang, transcript}` | `{speaker, text, text_en, audio_base64}` |
 | `POST /api/model-answer` | `{scene_id, turn_id, lang}` | `{text}` |
 
-`judge` and `reply` return 422 `wrong_language` when the answer is not in the listener's language. Any route that can cost money returns 429 `visitor_limit` when one visitor has used up their requests for the day.
+`judge` and `reply` return 422 `wrong_language` when the answer is not in the listener's language. The page sends each answer to both, so the refused `reply` is not counted towards the visitor's day. Any route that can cost money returns 429 `visitor_limit` when one visitor has used up their requests for the day.
 
 `source_text_en` is the English version of Dadi's line, or null when the doctor spoke. `status` is `intact`, `changed`, `missing` or `unclear`. `audio_base64` is MP3, or null if speech failed. `reviewed` is false for languages no native speaker has checked yet, and the interface says so.
 

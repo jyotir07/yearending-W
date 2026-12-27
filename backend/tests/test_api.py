@@ -268,6 +268,19 @@ def test_wrong_language_answer_counts_once(client, fake):
     assert fake.requests == []
 
 
+def test_refused_replies_still_count_towards_the_minute(client, monkeypatch):
+    monkeypatch.setattr(config, "RATE_LIMIT_PER_MINUTE", 2)
+    for _ in range(2):
+        assert_error(post_turn(client, "reply", transcript=REPEATED_ENGLISH), 422, "wrong_language")
+    assert_error(post_turn(client, "reply", transcript=REPEATED_ENGLISH), 429, "rate_limited")
+
+
+@pytest.mark.parametrize("transcript, status", [("Dadi, dawai roz subah lena", 200), ("  ", 422), ("a" * 1001, 413)])
+def test_only_wrong_language_replies_are_refunded(client, transcript, status):
+    assert post_turn(client, "reply", transcript=transcript).status_code == status
+    assert sum(limits._visits_by_day[limits._today()].values()) == 1
+
+
 def test_throttled_requests_do_not_use_up_the_day(client, monkeypatch):
     monkeypatch.setattr(config, "RATE_LIMIT_PER_MINUTE", 1)
     monkeypatch.setattr(config, "VISITOR_DAILY_LIMIT", 2)
