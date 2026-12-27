@@ -98,7 +98,17 @@ export function Bridge({ judgement: { units }, speaker, listener, action, onSett
     }
   }, [units, speaker])
 
-  useEffect(() => { if (settled) notify.current() }, [settled])
+  useEffect(() => {
+    if (!settled) return
+    notify.current()
+    const el = root.current!
+    const next = el.querySelector('.verdict .primary')
+    // On a phone what fell lands below the screen. Move down to show it, unless they already have.
+    if (window.scrollY > 0 || !next || next.getBoundingClientRect().bottom < window.innerHeight) return
+    const headline = el.querySelector('.verdict h1')!
+    const top = headline.getBoundingClientRect().top + parseFloat(getComputedStyle(headline).paddingTop) - 4
+    window.scrollTo({ top, behavior: reducedMotion() ? 'auto' : 'smooth' })
+  }, [settled])
 
   const skip = () => root.current!.getAnimations({ subtree: true }).forEach((a) => {
     if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish()
