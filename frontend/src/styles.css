@@ -315,6 +315,19 @@ tbody tr { border-top: 1px solid rgb(23 36 74 / .25); }
   .marks > span { display: none; }
 }
 
+/* Short phones: the opening shrinks so its button stays in view. */
+@media (max-width: 760px) and (max-height: 760px) {
+  .opening .words { font-size: 2rem; }
+  .opening .meaning { font-size: 1rem; }
+  .opening .lines { gap: 0; }
+  .opening .side { min-height: 92px; }
+  .opening .figure { height: 84px; }
+  .opening .under { min-height: 76px; }
+  .opening .you { font-size: 1.5rem; }
+  .opening .what { font-size: .94rem; line-height: 1.4; }
+  .opening .closing { padding: 6px 0 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
