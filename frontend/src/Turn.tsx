@@ -211,6 +211,7 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
   const [replying, setReplying] = useState(false)
   const [model, setModel] = useState<Loaded<string> | null>(null)
   const replies = useRef<HTMLElement>(null)
+  const modelSheet = useRef<HTMLDivElement>(null)
   const last = attempts.length - 1
   const { transcript, judgement } = attempts[last]
   const listener = listenerOf(turn)
@@ -227,6 +228,12 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
     replies.current?.focus({ preventScroll: true })
     showReplies()
   }, [replying])
+
+  useEffect(() => {
+    if (model?.state !== 'ready') return
+    modelSheet.current?.focus({ preventScroll: true })
+    modelSheet.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' })
+  }, [model?.state])
 
   const showModel = () => {
     setModel({ state: 'loading' })
@@ -277,7 +284,7 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
               {model?.state === 'loading' && <Waiting>Fetching a model answer…</Waiting>}
               {model?.state === 'error' && <Problem title="The model answer didn’t load." message={model.message} actions={[['Try again', showModel]]} />}
               {model?.state === 'ready' && (
-                <div className="paper sheet model" role="status">
+                <div ref={modelSheet} tabIndex={-1} className="paper sheet model">
                   <h2>One way to say all of it</h2>
                   <p lang={turn.answer_lang}>{model.value}</p>
                   {turn.speaker === 'doctor' && !language.reviewed && <p className="note">Machine-translated</p>}
