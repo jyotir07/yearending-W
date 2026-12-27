@@ -55,3 +55,11 @@ def check_rate_limit(request: Request) -> None:
         raise ApiError(429, "rate_limited", "That was a lot of tries. Please wait a minute and go again.")
     times.append(now)
     visits[ip] += 1
+
+
+def refund_visit(request: Request) -> None:
+    # Only the day's count. The minute's count stays, so refused requests can't be sent without end.
+    visits = _visits_by_day.get(_today(), Counter())
+    ip = client_ip(request)
+    if visits[ip] > 0:
+        visits[ip] -= 1
