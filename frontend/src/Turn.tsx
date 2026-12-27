@@ -211,6 +211,7 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
   const [replying, setReplying] = useState(false)
   const [model, setModel] = useState<Loaded<string> | null>(null)
   const replies = useRef<HTMLElement>(null)
+  const modelSheet = useRef<HTMLDivElement>(null)
   const last = attempts.length - 1
   const { transcript, judgement } = attempts[last]
   const listener = listenerOf(turn)
@@ -227,6 +228,12 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
     replies.current?.focus({ preventScroll: true })
     showReplies()
   }, [replying])
+
+  useEffect(() => {
+    if (model?.state !== 'ready') return
+    modelSheet.current?.focus({ preventScroll: true })
+    modelSheet.current?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' })
+  }, [model?.state])
 
   const showModel = () => {
     setModel({ state: 'loading' })
@@ -257,13 +264,33 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
       {settled && (
         <>
           {replying && (
-            <section ref={replies} tabIndex={-1} className={`replies ${last ? 'pair' : ''}`} aria-label={`${NAME[listener]}’s reply`}>
-              <h2>{last ? 'Different words, different answer?' : `${NAME[listener]} only knows what you said.`}</h2>
-              <div className="cards">
-                {last > 0 && reply(0, 'The first time')}
-                {reply(last, last ? 'This time' : undefined)}
+            <>
+              <section ref={replies} tabIndex={-1} className={`replies ${last ? 'pair' : ''}`} aria-label={`${NAME[listener]}’s reply`}>
+                <h2>{last ? 'Different words, different answer?' : `${NAME[listener]} only knows what you said.`}</h2>
+                <div className="cards">
+                  {last > 0 && reply(0, 'The first time')}
+                  {reply(last, last ? 'This time' : undefined)}
+                </div>
+              </section>
+              {lost && <Tip category={lost} />}
+              <div className="row centre">
+                <button className={lost ? 'primary big' : 'secondary'} onClick={onAgain}>Try this turn again</button>
+                <button className={lost ? 'secondary' : 'primary big'} onClick={onNext}>
+                  {next ? (next.speaker === 'dadi' ? 'Next, Dadi speaks' : 'Next, the doctor speaks') : 'See how you did'}
+                </button>
+                {!model && <button className="quiet" onClick={showModel}>Show a model answer</button>}
               </div>
-            </section>
+              {lost && next && <p className="hint carry-on">For practice, the next turn carries on as if everything had crossed.</p>}
+              {model?.state === 'loading' && <Waiting>Fetching a model answer…</Waiting>}
+              {model?.state === 'error' && <Problem title="The model answer didn’t load." message={model.message} actions={[['Try again', showModel]]} />}
+              {model?.state === 'ready' && (
+                <div ref={modelSheet} tabIndex={-1} className="paper sheet model">
+                  <h2>One way to say all of it</h2>
+                  <p lang={turn.answer_lang}>{model.value}</p>
+                  {turn.speaker === 'doctor' && !language.reviewed && <p className="note">Machine-translated</p>}
+                </div>
+              )}
+            </>
           )}
           <section className={`compare from-${turn.speaker}`} aria-label="What was said">
             <div className="paper sheet original">
@@ -280,28 +307,6 @@ function Result({ sceneId, language, turn, next, attempts, onAgain, onCorrect, o
           </section>
           {judgement.additions.length > 0 && (
             <p className="additions">Possibly not in the original: {judgement.additions.map((a) => `“${a}”`).join(', ')}. This check can be wrong.</p>
-          )}
-          {replying && (
-            <>
-              {model?.state === 'loading' && <Waiting>Fetching a model answer…</Waiting>}
-              {model?.state === 'error' && <Problem title="The model answer didn’t load." message={model.message} actions={[['Try again', showModel]]} />}
-              {model?.state === 'ready' && (
-                <div className="paper sheet model" role="status">
-                  <h2>One way to say all of it</h2>
-                  <p lang={turn.answer_lang}>{model.value}</p>
-                  {turn.speaker === 'doctor' && !language.reviewed && <p className="note">Machine-translated</p>}
-                </div>
-              )}
-              {lost && <Tip category={lost} />}
-              <div className="row centre">
-                <button className={lost ? 'primary big' : 'secondary'} onClick={onAgain}>Try this turn again</button>
-                <button className={lost ? 'secondary' : 'primary big'} onClick={onNext}>
-                  {next ? (next.speaker === 'dadi' ? 'Next, Dadi speaks' : 'Next, the doctor speaks') : 'See how you did'}
-                </button>
-                {!model && <button className="quiet" onClick={showModel}>Show a model answer</button>}
-              </div>
-              {lost && next && <p className="hint carry-on">For practice, the next turn carries on as if everything had crossed.</p>}
-            </>
           )}
         </>
       )}
