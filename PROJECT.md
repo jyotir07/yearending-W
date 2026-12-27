@@ -6,7 +6,7 @@
 > Dadi heard: take two.
 > You were the interpreter.
 
-> Status: Building (26 Dec 2026), live at https://dubhashi-uey2.onrender.com. This is the full design. The README lists what works today.
+> Status: Building (28 Dec 2026), live at https://dubhashi-uey2.onrender.com. This is the full design. The README lists what works today.
 
 ## The problem
 
