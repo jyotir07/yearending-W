@@ -6,7 +6,8 @@ python evals/run.py audio      voices the held-out cases marked "audio" and tran
 python evals/run.py voice      transcribes your own recordings in recordings/, named as in voice_plan.json
 python evals/run.py languages          the doctor's lines interpreted into Dadi's other languages
 python evals/run.py tuning_additions   invented facts, used to choose the thresholds
-python evals/run.py additions          invented facts, never used for tuning
+python evals/run.py additions          a second set, also used for tuning since 28 Dec
+python evals/run.py fresh_additions    harder ones, hidden mid-sentence, never used for tuning
 """
 
 import asyncio
@@ -29,7 +30,7 @@ from app.config import sarvam_api_key  # noqa: E402
 SCENES = ROOT / "backend" / "app" / "scenes"
 RESULTS = Path(__file__).parent / "results"
 RECORDINGS = ROOT / "recordings"
-SPLITS = ("tuning", "held_out", "audio", "voice", "languages", "tuning_additions", "additions")
+SPLITS = ("tuning", "held_out", "audio", "voice", "languages", "tuning_additions", "additions", "fresh_additions")
 LOST = ("changed", "missing")
 AUDIO_NOTE = "Synthetic Bulbul speech. It is cleaner than a real person, so real recordings will do worse."
 # A case makes up to four requests. Prism started returning 429 at about 110 requests/min on this account.
