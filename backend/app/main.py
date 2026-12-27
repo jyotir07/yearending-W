@@ -14,7 +14,7 @@ from .audio import check_recording, is_saved, turn_audio
 from .errors import ApiError
 from .judge import JudgeError, judge
 from .language import check_answer_language
-from .limits import check_rate_limit
+from .limits import check_rate_limit, refund_visit
 from .reply import listener_reply
 from .scenes import DOCTOR_LANG, LANGUAGES, Turn, all_scenes, check_language, get_scene, get_turn
 from .translation import turn_text
@@ -214,7 +214,13 @@ async def judge_turn(request: Request, body: InterpretationRequest):
 
 @app.post("/api/reply")
 async def reply_to_turn(request: Request, body: InterpretationRequest):
-    turn = body.find_turn()
+    try:
+        turn = body.find_turn()
+    except ApiError as e:
+        # The page also sends the answer to /api/judge, which refuses it too. Count that once.
+        if e.code == "wrong_language":
+            refund_visit(request)
+        raise
     if not body.transcript.strip():
         raise ApiError(422, "no_speech", "There was nothing to reply to. Please try again.")
     listener = "doctor" if turn.speaker == "dadi" else "dadi"

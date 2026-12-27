@@ -258,6 +258,16 @@ def test_visitor_daily_limit_is_per_visitor_and_per_day(client, monkeypatch):
     assert limits._visits_by_day == {"2026-12-28": {"1.1.1.1": 1}}
 
 
+REPEATED_ENGLISH = "Please take the tablets every morning after breakfast."
+
+
+def test_wrong_language_answer_counts_once(client, fake):
+    for route in ("reply", "judge"):
+        assert_error(post_turn(client, route, transcript=REPEATED_ENGLISH), 422, "wrong_language")
+    assert sum(limits._visits_by_day[limits._today()].values()) == 1
+    assert fake.requests == []
+
+
 def test_throttled_requests_do_not_use_up_the_day(client, monkeypatch):
     monkeypatch.setattr(config, "RATE_LIMIT_PER_MINUTE", 1)
     monkeypatch.setattr(config, "VISITOR_DAILY_LIMIT", 2)
