@@ -42,7 +42,8 @@ export function Opening({ onDone }: { onDone: () => void }) {
         </p>
         <p className="line heard">
           <span className="who">Dadi heard:</span>
-          <span className="words">Take two.</span>
+          <span className="words" lang="hi-IN">दो ले लेना।</span>
+          <span className="meaning">Take two.</span>
         </p>
       </div>
       <Stage lit={beat >= 3 ? 'both' : beat >= 1 ? 'doctor' : 'none'} />
