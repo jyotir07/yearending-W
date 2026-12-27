@@ -10,6 +10,8 @@ Practise interpreting between your grandparent and their doctor.
 
 **[Try it live](https://dubhashi-uey2.onrender.com)**. It runs on a free server, so the first visit can take up to a minute to wake.
 
+![The opening: the doctor says "Do not take two", the word "not" falls into the gap, and Dadi hears "दो ले लेना", take two](docs/opening.png)
+
 ![A turn in Dubhashi: four facts reach Dadi, one falls into the gap, and "do not take two if you miss one" arrives as something different](docs/turn.png)
 
 Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md](PROJECT.md).
