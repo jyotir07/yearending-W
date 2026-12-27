@@ -227,6 +227,8 @@ textarea { display: block; width: 100%; border: 0; background: none; color: inhe
 .replies.pair { max-width: 1100px; }
 .replies h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); font-style: normal; text-align: center; margin-bottom: 18px; }
 .cards { display: grid; gap: 24px; }
+/* Holds the reply's place while it loads, so the buttons below don't jump under a finger. */
+.cards:has(.waiting) { min-height: 240px; align-items: center; }
 .pair .cards { grid-template-columns: 1fr 1fr; }
 .reply { padding: 24px 30px 20px; display: grid; gap: 10px; align-content: start; justify-items: start; }
 .reply figcaption { font-weight: 600; }
