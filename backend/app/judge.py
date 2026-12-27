@@ -17,7 +17,8 @@ RETRY_DELAY = 0.5
 MIN_INTACT = 0.6
 MIN_LOST = 0.75
 MIN_SAID = 0.8
-MIN_UNRELATED = 0.25
+MIN_ABSENT = 0.65
+MIN_REMARK = 0.8
 
 # The original is left out of this question on purpose. When Prism sees it, it credits the
 # interpreter with facts that only the original contains.
@@ -43,6 +44,24 @@ Go through the interpretation and list every separate claim or instruction in it
 - "filler": greetings, thanks, politeness, reassurance, naming who is being spoken to, or phrases like "the doctor says"
 
 Use "new" only when you are sure nothing in the original is about that thing."""
+
+SAID_QUESTION = '`interpretation` mixes Hindi and English. Does it actually say this, in any wording: "{claim}"?'
+REMARK_QUESTION = (
+    'A family member is interpreting between a patient and a doctor, and said: "{claim}". '
+    "Is this only an introduction or a remark about the interpreter, "
+    "rather than something about the patient's health or what the patient should do?"
+)
+ORIGIN_QUESTION = (
+    'An interpreter said: "{claim}". Compare this with `original`. '
+    "What does the original say about this exact piece of information?"
+)
+ORIGIN_CRITERIA = {
+    "said": "The original says this or clearly implies it, in any wording",
+    "different": "The original gives this same detail differently: another number, time, side, person, or the opposite",
+    "absent": "The original does not say this. It may talk about the same subject, but this piece of information is extra",
+    "chatter": "This is not medical information: a greeting, politeness, comfort, "
+    "or something about the interpreter or who is speaking",
+}
 
 CLAIMS_SCHEMA = {
     "type": "object",
@@ -92,7 +111,7 @@ async def judge(
 
     judged, additions = await asyncio.gather(
         _judge_units(client, units, transcript),
-        _find_additions(client, source_text, units, transcript),
+        _find_additions(client, source_text, transcript),
     )
     return {"units": judged, "additions": additions}
 
@@ -129,15 +148,13 @@ def _decide(answer: dict | None) -> dict:
     return {"status": status, "confidence": round(confidence, 4)}
 
 
-async def _find_additions(
-    client: httpx.AsyncClient, source_text: str, units: list[dict], transcript: str
-) -> list[str]:
+async def _find_additions(client: httpx.AsyncClient, source_text: str, transcript: str) -> list[str]:
     try:
         async with asyncio.timeout(ADDITIONS_BUDGET):
             candidates = await _list_new_claims(client, source_text, transcript)
             if not candidates:
                 return []
-            return await _confirm_additions(client, source_text, units, transcript, candidates)
+            return await _confirm_additions(client, source_text, transcript, candidates)
     except (*BAD_RESPONSE, TimeoutError) as exc:
         logger.warning("Additions check failed, continuing without it: %s", _describe(exc))
         return []
@@ -161,25 +178,29 @@ async def _list_new_claims(client: httpx.AsyncClient, source_text: str, transcri
     }
     data = await _post(client, "/chat/completions", body)
     claims = json.loads(data["choices"][0]["message"]["content"])["claims"]
-    return [c["claim"].strip() for c in claims if c["verdict"] == "new" and c["claim"].strip()]
+    new = (c["claim"].strip() for c in claims if c["verdict"] == "new")
+    return list(dict.fromkeys(claim for claim in new if claim))
 
 
 async def _confirm_additions(
-    client: httpx.AsyncClient, source_text: str, units: list[dict], transcript: str, candidates: list[str]
+    client: httpx.AsyncClient, source_text: str, transcript: str, candidates: list[str]
 ) -> list[str]:
     """105B sometimes lists claims the user never made, or altered facts, so Prism double-checks both."""
-    subjects = {u["id"]: u["fact"] for u in units}
-    subjects["none"] = "None of it: the original never brings up this subject"
-    said, about = await asyncio.gather(
+    said, remark, origin = await asyncio.gather(
         _ask_prism(
             client,
             {"interpretation": transcript},
             {
-                str(i): {
-                    "type": "noul",
-                    "instructions": "`interpretation` mixes Hindi and English. "
-                    f'Does it actually say this, in any wording: "{claim}"?',
-                }
+                str(i): {"type": "noul", "instructions": SAID_QUESTION.format(claim=claim)}
+                for i, claim in enumerate(candidates)
+            },
+        ),
+        # Asked without the transcript: next to it, "this is my grandmother" looks like part of the message.
+        _ask_prism(
+            client,
+            {"setting": "a family member interpreting at a doctor's visit"},
+            {
+                str(i): {"type": "noul", "instructions": REMARK_QUESTION.format(claim=claim)}
                 for i, claim in enumerate(candidates)
             },
         ),
@@ -189,9 +210,8 @@ async def _confirm_additions(
             {
                 str(i): {
                     "type": "choice",
-                    "instructions": f'An interpreter said: "{claim}". Which part of the original is this about, '
-                    "even if it gets the details wrong or says the opposite?",
-                    "criteria": subjects,
+                    "instructions": ORIGIN_QUESTION.format(claim=claim),
+                    "criteria": ORIGIN_CRITERIA,
                 }
                 for i, claim in enumerate(candidates)
             },
@@ -200,7 +220,9 @@ async def _confirm_additions(
     return [
         claim
         for i, claim in enumerate(candidates)
-        if said[str(i)]["noul"] >= MIN_SAID and about[str(i)]["probabilities"]["none"] >= MIN_UNRELATED
+        if said[str(i)]["noul"] >= MIN_SAID
+        and remark[str(i)]["noul"] < MIN_REMARK
+        and origin[str(i)]["probabilities"]["absent"] >= MIN_ABSENT
     ]
 
 

@@ -33,11 +33,12 @@ GOOD_ANSWERS = {"u1": probabilities(0.95, 0.03, 0.02), "u2": probabilities(0.02,
 
 
 class FakeSarvam:
-    def __init__(self, unit_answers=GOOD_ANSWERS, claims=(), said=0.95, unrelated=0.9, prism=None, chat=None):
+    def __init__(self, unit_answers=GOOD_ANSWERS, claims=(), said=0.95, remark=0.1, absent=0.9, prism=None, chat=None):
         self.unit_answers = unit_answers
         self.claims = claims
         self.said = said
-        self.unrelated = unrelated
+        self.remark = remark
+        self.absent = absent
         self.prism = list(prism or [])
         self.chat = list(chat or [])
         self.requests = []
@@ -55,7 +56,9 @@ class FakeSarvam:
         if set(body["questions"]) == {u["id"] for u in UNITS}:
             return httpx.Response(200, json={"answers": self.unit_answers})
         if "original" in body["state"]:
-            answer = {"type": "choice", "probabilities": {"none": self.unrelated}}
+            answer = {"type": "choice", "probabilities": {"absent": self.absent}}
+        elif "setting" in body["state"]:
+            answer = {"type": "noul", "noul": self.remark}
         else:
             answer = {"type": "noul", "noul": self.said}
         return httpx.Response(200, json={"answers": {q: answer for q in body["questions"]}})
@@ -124,9 +127,13 @@ def test_only_new_claims_are_additions():
     assert run(FakeSarvam(claims=claims))["additions"] == ["has fever"]
 
 
-@pytest.mark.parametrize("said, unrelated", [(0.1, 0.9), (0.95, 0.1)])
-def test_unconfirmed_addition_is_dropped(said, unrelated):
-    fake = FakeSarvam(claims=[("has fever", "new")], said=said, unrelated=unrelated)
+def test_repeated_additions_are_reported_once():
+    assert run(FakeSarvam(claims=[("has fever", "new"), ("has fever ", "new")]))["additions"] == ["has fever"]
+
+
+@pytest.mark.parametrize("answers", [{"said": 0.1}, {"absent": 0.1}, {"remark": 0.95}])
+def test_unconfirmed_addition_is_dropped(answers):
+    fake = FakeSarvam(claims=[("has fever", "new")], **answers)
     assert run(fake)["additions"] == []
 
 
