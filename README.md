@@ -10,11 +10,23 @@ Practise interpreting between your grandparent and their doctor.
 
 **[Try it live](https://dubhashi-uey2.onrender.com)**. It runs on a free server, so the first visit can take up to a minute to wake.
 
+![The opening: the doctor says "Do not take two", the word "not" falls into the gap, and Dadi hears "दो ले लेना", take two](docs/opening.png)
+
 ![A turn in Dubhashi: four facts reach Dadi, one falls into the gap, and "do not take two if you miss one" arrives as something different](docs/turn.png)
 
 Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md](PROJECT.md).
 
 ## Updates
+
+### 28 December: easier on a phone, and harder to fool
+
+- Gave it to a college friend with no explanation. They didn't get stuck, and were surprised that it catches what gets lost between two languages. The opening only showed English, so now what Dadi hears is in Hindi
+- On phones, you see what fell before you hear the reply, and "Try this turn again" sits right under it
+- The opening fits on small phones and short laptop screens without scrolling
+- Catches made-up facts slipped into a sentence about a real one: 24 of 24, up from 17 of 24 ([details](#how-accurate-is-it))
+- An answer in the wrong language counts once towards the daily limit, not twice
+
+Next: testing on real phones and with more people, and a demo video.
 
 ### 27 December: more languages tested
 
@@ -23,8 +35,6 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 - If the voice won't play in your browser, you can read the line instead
 - Repeating the line in the same language no longer counts as interpreting
 - After a mistake you get one tip, and the ending shows how much your retries improved
-
-Next: testing with more people, and a demo video.
 
 ### 26 December: you can play it
 
