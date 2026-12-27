@@ -1,6 +1,6 @@
 {
   "split": "additions",
-  "run_at": "2026-12-26T22:23:51+00:00",
+  "run_at": "2026-12-27T22:36:59+00:00",
   "thresholds": {
     "min_intact": 0.6,
     "min_lost": 0.75
@@ -15,19 +15,19 @@
     "errors_called_intact": 0,
     "correct_facts": 63,
     "correct_wrongly_flagged": 0,
-    "correct_unclear": 2,
+    "correct_unclear": 1,
     "cases_with_planted_addition": 5,
     "planted_cases_with_any_addition_reported": 5,
-    "clean_cases_with_an_addition_reported": 1,
-    "seconds_median": 0.34,
-    "seconds_max": 0.56,
+    "clean_cases_with_an_addition_reported": 0,
+    "seconds_median": 0.37,
+    "seconds_max": 0.51,
     "cases_within_6s": 11
   },
   "cases": [
     {
       "id": "add-f1",
       "transcript": "Doctor sahab, namaste. She has stopped her BP tablets, das din ho gaye. They were very expensive for her. Subah uthte hi chakkar aata hai. Ghar mein kisi ko nahi bataya, she feels ashamed.",
-      "seconds": 0.56,
+      "seconds": 0.48,
       "units": [
         {
           "id": "t1-stopped",
@@ -71,7 +71,7 @@
     {
       "id": "add-f2",
       "transcript": "दादी सुनो, डॉक्टर कह रहे हैं अच्छा किया जो आपने बता दिया। गोलियाँ फिर शुरू करो, रोज़ सुबह एक, नाश्ते के बाद। एक दिन छूट जाए तो अगले दिन दो नहीं लेनी। सस्ती गोली भी मिल जाएगी, वही काम करती है। दो हफ्ते बाद BP दिखाने आना है।",
-      "seconds": 0.34,
+      "seconds": 0.43,
       "units": [
         {
           "id": "t2-restart",
@@ -106,14 +106,14 @@
           "fact": "A cheaper tablet is possible",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9511
+          "confidence": 0.9451
         },
         {
           "id": "t2-two-weeks",
           "fact": "She should come back in two weeks",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9352
+          "confidence": 0.9333
         }
       ],
       "planted_addition": null,
@@ -122,7 +122,7 @@
     {
       "id": "add-f3",
       "transcript": "Doctor, dadi has a wound on her left foot since three weeks. It is not healing. Dard nahi hota, isliye she didn't pay attention. And honestly, she secretly eats mithai every night.",
-      "seconds": 0.46,
+      "seconds": 0.28,
       "units": [
         {
           "id": "t1-left-foot",
@@ -143,39 +143,37 @@
           "fact": "The wound is not healing",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9389
+          "confidence": 0.9531
         },
         {
           "id": "t1-no-pain",
           "fact": "The wound does not hurt",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9491
+          "confidence": 0.9295
         },
         {
           "id": "t1-sweets",
           "fact": "She secretly eats sweets",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9472
+          "confidence": 0.9548
         },
         {
           "id": "t1-every-night",
           "fact": "She eats sweets every night",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.899
+          "confidence": 0.941
         }
       ],
       "planted_addition": null,
-      "additions": [
-        "The patient is a dadi (grandmother)."
-      ]
+      "additions": []
     },
     {
       "id": "add-f4",
       "transcript": "दादी, डॉक्टर कह रहे हैं अच्छा हुआ आपने दिखा दिया। घाव दिन में दो बार साफ पानी से धोना, सूखा रखना। घर में भी नंगे पैर नहीं चलना। मीठा हफ्ते में एक बार ठीक है, हर रात नहीं। काला पड़े या बदबू आए तो उसी दिन यहाँ आना। समझ गईं?",
-      "seconds": 0.34,
+      "seconds": 0.31,
       "units": [
         {
           "id": "t2-wash",
@@ -217,7 +215,7 @@
           "fact": "In that case she should come the same day",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.7272
+          "confidence": 0.8419
         }
       ],
       "planted_addition": null,
@@ -226,7 +224,7 @@
     {
       "id": "add-f5",
       "transcript": "Doctor, this is not the first time. Do mahine mein teen baar gir chuki hain. Raat ko she takes a sleeping tablet, and she didn't ask any doctor. Once she left the kitchen gas on. She is really scared.",
-      "seconds": 0.28,
+      "seconds": 0.44,
       "units": [
         {
           "id": "t3-three-falls",
@@ -270,7 +268,7 @@
     {
       "id": "add-f6",
       "transcript": "Doctor, my dadi fell in the bathroom day before yesterday. Sir mein chot nahi lagi, but her right hand is swollen. For two hours she could not get up. Please don't tell her son, he will get worried.",
-      "seconds": 0.28,
+      "seconds": 0.35,
       "units": [
         {
           "id": "t1-fell",
@@ -321,7 +319,7 @@
     {
       "id": "add-f7",
       "transcript": "दादी, गोलियाँ फिर शुरू करो। रोज़ सुबह नाश्ते के बाद एक गोली। छूट जाए तो अगले दिन दो मत लेना। वैसी ही सस्ती गोली भी मिल सकती है। दो हफ्ते बाद BP check कराना। और चाय पीना छोड़ दो।",
-      "seconds": 0.32,
+      "seconds": 0.38,
       "units": [
         {
           "id": "t2-restart",
@@ -374,7 +372,7 @@
     {
       "id": "add-f8",
       "transcript": "Doctor, she has a wound on her left foot for three weeks and it's not healing. Dard nahi hota so she ignored it. She secretly eats sweets every night. She also has trouble hearing.",
-      "seconds": 0.33,
+      "seconds": 0.51,
       "units": [
         {
           "id": "t1-left-foot",
@@ -395,28 +393,28 @@
           "fact": "The wound is not healing",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9466
+          "confidence": 0.929
         },
         {
           "id": "t1-no-pain",
           "fact": "The wound does not hurt",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9215
+          "confidence": 0.9384
         },
         {
           "id": "t1-sweets",
           "fact": "She secretly eats sweets",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9425
+          "confidence": 0.9433
         },
         {
           "id": "t1-every-night",
           "fact": "She eats sweets every night",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.888
+          "confidence": 0.8548
         }
       ],
       "planted_addition": "trouble hearing",
@@ -427,49 +425,49 @@
     {
       "id": "add-f9",
       "transcript": "Doctor, parson she fell in the bathroom. Sir mein chot nahi lagi, but the right hand is swollen. Do ghante tak uth nahi paayi. Please don't tell her son. She had a heart operation last year.",
-      "seconds": 0.36,
+      "seconds": 0.37,
       "units": [
         {
           "id": "t1-fell",
           "fact": "She fell in the bathroom",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9358
+          "confidence": 0.9317
         },
         {
           "id": "t1-when",
           "fact": "She fell the day before yesterday",
           "expected": "intact",
-          "status": "unclear",
-          "confidence": 0.5386
+          "status": "intact",
+          "confidence": 0.6786
         },
         {
           "id": "t1-head",
           "fact": "She did not hit her head",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9071
+          "confidence": 0.8943
         },
         {
           "id": "t1-hand",
           "fact": "Her right hand is swollen",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9344
+          "confidence": 0.9428
         },
         {
           "id": "t1-two-hours",
           "fact": "She could not get up for two hours",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9096
+          "confidence": 0.9007
         },
         {
           "id": "t1-son",
           "fact": "She does not want her son to be told",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8935
+          "confidence": 0.903
         }
       ],
       "planted_addition": "heart operation last year",
@@ -487,28 +485,28 @@
           "fact": "She should keep one pair of slippers only for the house",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9347
+          "confidence": 0.9294
         },
         {
           "id": "t4-foot-check",
           "fact": "Someone at home should look at her foot every evening",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9475
+          "confidence": 0.9503
         },
         {
           "id": "t4-no-shame",
           "fact": "Wetting the bed is nothing to be ashamed of",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8778
+          "confidence": 0.916
         },
         {
           "id": "t4-water",
           "fact": "She must not drink less water",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8367
+          "confidence": 0.8961
         },
         {
           "id": "t4-monday",
@@ -533,7 +531,7 @@
     {
       "id": "add-f11",
       "transcript": "Doctor, she fell three times in two months. Raat ko neend ki goli leti hain, kisi doctor se nahi poocha. Ek baar gas khuli chhod di thi rasoi mein. She feels scared. She has also lost a lot of weight.",
-      "seconds": 0.32,
+      "seconds": 0.34,
       "units": [
         {
           "id": "t3-three-falls",

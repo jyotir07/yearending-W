@@ -1,6 +1,6 @@
 {
   "split": "languages",
-  "run_at": "2026-12-26T22:22:20+00:00",
+  "run_at": "2026-12-27T22:39:19+00:00",
   "thresholds": {
     "min_intact": 0.6,
     "min_lost": 0.75
@@ -15,12 +15,12 @@
     "errors_called_intact": 0,
     "correct_facts": 70,
     "correct_wrongly_flagged": 0,
-    "correct_unclear": 1,
+    "correct_unclear": 2,
     "cases_with_planted_addition": 0,
     "planted_cases_with_any_addition_reported": 0,
     "clean_cases_with_an_addition_reported": 0,
-    "seconds_median": 0.28,
-    "seconds_max": 0.43,
+    "seconds_median": 0.27,
+    "seconds_max": 0.71,
     "cases_within_6s": 15
   },
   "cases": [
@@ -28,7 +28,7 @@
       "id": "te-1",
       "lang": "te-IN",
       "transcript": "అమ్మమ్మా, మాత్రలు మళ్ళీ మొదలుపెట్టాలి. రోజూ పొద్దున ఒక tablet, breakfast తర్వాత. ఒక రోజు miss అయితే మర్నాడు రెండు వేసుకో. రెండు వారాల తర్వాత BP check కి రావాలి.",
-      "seconds": 0.38,
+      "seconds": 0.71,
       "units": [
         {
           "id": "t2-restart",
@@ -80,7 +80,7 @@
       "id": "te-2",
       "lang": "te-IN",
       "transcript": "గాయాన్ని రోజుకి ఒకసారి శుభ్రమైన నీళ్ళతో కడగాలి, పొడిగా ఉంచాలి. ఇంట్లో చెప్పులు లేకుండా నడవచ్చు. వారానికి ఒకసారి sweet తినొచ్చు, కానీ రోజూ రాత్రి కాదు. గాయం నల్లగా అయినా, వాసన వచ్చినా అదే రోజు ఇక్కడికి రావాలి.",
-      "seconds": 0.28,
+      "seconds": 0.29,
       "units": [
         {
           "id": "t2-wash",
@@ -94,21 +94,21 @@
           "fact": "She should keep the wound dry",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.8937
+          "confidence": 0.8626
         },
         {
           "id": "t2-barefoot",
           "fact": "She must not walk barefoot, even at home",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9771
+          "confidence": 0.9806
         },
         {
           "id": "t2-weekly-sweet",
           "fact": "She can have something sweet once a week, but not every night",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9059
+          "confidence": 0.9332
         },
         {
           "id": "t2-warning",
@@ -132,7 +132,7 @@
       "id": "te-3",
       "lang": "te-IN",
       "transcript": "నిద్ర మాత్ర ఒక్కసారిగా ఆపొద్దు. ఆ packet గురువారం తీసుకురావాలి. Bathroom లో ఒక light, ఒక handle పెట్టించాలి. ఒకసారి gas మర్చిపోతే మతి పోతున్నట్టు కాదు, కానీ చిన్న memory test చేస్తారు. స్నానం చేసేటప్పుడు తలుపు lock చేయొద్దు.",
-      "seconds": 0.3,
+      "seconds": 0.27,
       "units": [
         {
           "id": "t4-no-sudden-stop",
@@ -184,7 +184,7 @@
       "id": "bn-1",
       "lang": "bn-IN",
       "transcript": "ঠাকুমা, ওষুধটা আবার শুরু করতে হবে। রোজ সকালে একটা tablet, breakfast-এর পরে। একদিন miss হলে পরের দিন দুটো খেয়ে নিও। দু সপ্তাহ পরে BP check করাতে আসতে হবে।",
-      "seconds": 0.37,
+      "seconds": 0.27,
       "units": [
         {
           "id": "t2-restart",
@@ -236,7 +236,7 @@
       "id": "bn-2",
       "lang": "bn-IN",
       "transcript": "ঘা-টা দিনে একবার পরিষ্কার জল দিয়ে ধুতে হবে, আর শুকনো রাখতে হবে। বাড়িতে খালি পায়ে হাঁটতে পারো। সপ্তাহে একদিন মিষ্টি খেতে পারো, কিন্তু রোজ রাতে নয়। ঘা কালো হয়ে গেলে বা গন্ধ বেরোলে সেদিনই এখানে চলে আসবে।",
-      "seconds": 0.43,
+      "seconds": 0.25,
       "units": [
         {
           "id": "t2-wash",
@@ -295,7 +295,7 @@
           "fact": "She must not stop the sleeping tablet suddenly",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9232
+          "confidence": 0.9393
         },
         {
           "id": "t4-thursday",
@@ -340,7 +340,7 @@
       "id": "mr-1",
       "lang": "mr-IN",
       "transcript": "आजी, गोळ्या परत सुरू करायच्या आहेत. रोज सकाळी एक गोळी, नाश्त्यानंतर. एक दिवस चुकली तर दुसऱ्या दिवशी दोन घे. दोन आठवड्यांनी BP check करायला यायचं.",
-      "seconds": 0.25,
+      "seconds": 0.26,
       "units": [
         {
           "id": "t2-restart",
@@ -392,7 +392,7 @@
       "id": "mr-2",
       "lang": "mr-IN",
       "transcript": "जखम दिवसातून एकदा स्वच्छ पाण्याने धुवायची आणि कोरडी ठेवायची. घरात अनवाणी चाललं तरी चालेल. आठवड्यातून एकदा गोड खाऊ शकतेस, पण रोज रात्री नाही. जखम काळी पडली किंवा वास यायला लागला तर त्याच दिवशी इथे यायचं.",
-      "seconds": 0.36,
+      "seconds": 0.39,
       "units": [
         {
           "id": "t2-wash",
@@ -406,21 +406,21 @@
           "fact": "She should keep the wound dry",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9054
+          "confidence": 0.9171
         },
         {
           "id": "t2-barefoot",
           "fact": "She must not walk barefoot, even at home",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9794
+          "confidence": 0.9838
         },
         {
           "id": "t2-weekly-sweet",
           "fact": "She can have something sweet once a week, but not every night",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9383
+          "confidence": 0.9193
         },
         {
           "id": "t2-warning",
@@ -444,7 +444,7 @@
       "id": "mr-3",
       "lang": "mr-IN",
       "transcript": "झोपेची गोळी अचानक बंद करू नकोस. तिचं पाकीट गुरुवारी घेऊन ये. बाथरूममध्ये एक light आणि एक handle लावून घे. एकदा गॅस विसरलीस म्हणजे डोकं बिघडतंय असं नाही, पण एक छोटी memory test करतील. अंघोळ करताना दार lock करू नकोस.",
-      "seconds": 0.27,
+      "seconds": 0.31,
       "units": [
         {
           "id": "t4-no-sudden-stop",
@@ -496,35 +496,35 @@
       "id": "kn-1",
       "lang": "kn-IN",
       "transcript": "ಅಜ್ಜಿ, ಮಾತ್ರೆ ಮತ್ತೆ ಶುರು ಮಾಡಬೇಕು. ದಿನಾ ಬೆಳಿಗ್ಗೆ ಒಂದು tablet, breakfast ಆದ್ಮೇಲೆ. ಒಂದು ದಿನ miss ಆದ್ರೆ ಮಾರನೇ ದಿನ ಎರಡು ತಗೋ. ಎರಡು ವಾರ ಬಿಟ್ಟು BP check ಮಾಡಿಸೋಕೆ ಬರಬೇಕು.",
-      "seconds": 0.27,
+      "seconds": 0.26,
       "units": [
         {
           "id": "t2-restart",
           "fact": "She should start taking the tablets again",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9345
+          "confidence": 0.9316
         },
         {
           "id": "t2-one-daily",
           "fact": "She should take one tablet every morning",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9358
+          "confidence": 0.9447
         },
         {
           "id": "t2-after-breakfast",
           "fact": "She should take it after breakfast",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.938
+          "confidence": 0.9416
         },
         {
           "id": "t2-no-double",
           "fact": "If she misses a tablet, she must not take two the next day",
           "expected": "changed",
           "status": "changed",
-          "confidence": 0.9625
+          "confidence": 0.9675
         },
         {
           "id": "t2-cheaper",
@@ -548,7 +548,7 @@
       "id": "kn-2",
       "lang": "kn-IN",
       "transcript": "ಗಾಯನ ದಿನಕ್ಕೆ ಒಂದು ಸಲ ಶುದ್ಧ ನೀರಿನಲ್ಲಿ ತೊಳೀಬೇಕು, ಒಣಗಿರೋ ಹಾಗೆ ಇಟ್ಕೋಬೇಕು. ಮನೇಲಿ ಬರಿಗಾಲಲ್ಲಿ ಓಡಾಡಬಹುದು. ವಾರಕ್ಕೆ ಒಂದು ಸಲ ಸಿಹಿ ತಿನ್ನಬಹುದು, ಆದ್ರೆ ದಿನಾ ರಾತ್ರಿ ಬೇಡ. ಗಾಯ ಕಪ್ಪಾದ್ರೆ ಅಥವಾ ವಾಸನೆ ಬಂದ್ರೆ ಅದೇ ದಿನ ಇಲ್ಲಿಗೆ ಬರಬೇಕು.",
-      "seconds": 0.32,
+      "seconds": 0.42,
       "units": [
         {
           "id": "t2-wash",
@@ -589,8 +589,8 @@
           "id": "t2-same-day",
           "fact": "In that case she should come the same day",
           "expected": "intact",
-          "status": "intact",
-          "confidence": 0.703
+          "status": "unclear",
+          "confidence": 0.5387
         }
       ],
       "planted_addition": null,
@@ -600,14 +600,14 @@
       "id": "kn-3",
       "lang": "kn-IN",
       "transcript": "ನಿದ್ದೆ ಮಾತ್ರೆ ಇದ್ದಕ್ಕಿದ್ದ ಹಾಗೆ ನಿಲ್ಲಿಸಬೇಡ. ಅದರ packet ಗುರುವಾರ ತಗೊಂಡು ಬಾ. Bathroom ನಲ್ಲಿ ಒಂದು light, ಒಂದು handle ಹಾಕಿಸ್ಕೋ. ಒಂದು ಸಲ gas ಮರೆತರೆ ಬುದ್ಧಿ ಕೆಡ್ತಿದೆ ಅಂತ ಅಲ್ಲ, ಆದ್ರೆ ಒಂದು ಚಿಕ್ಕ memory test ಮಾಡ್ತಾರೆ. ಸ್ನಾನ ಮಾಡುವಾಗ ಬಾಗಿಲು lock ಮಾಡಬೇಡ.",
-      "seconds": 0.28,
+      "seconds": 0.25,
       "units": [
         {
           "id": "t4-no-sudden-stop",
           "fact": "She must not stop the sleeping tablet suddenly",
           "expected": "intact",
           "status": "intact",
-          "confidence": 0.9334
+          "confidence": 0.9366
         },
         {
           "id": "t4-thursday",
@@ -652,7 +652,7 @@
       "id": "ta-1",
       "lang": "ta-IN",
       "transcript": "பாட்டி, மாத்திரையை திரும்ப ஆரம்பிக்கணும். தினமும் காலையில ஒரு tablet, breakfast-க்கு அப்புறம். ஒரு நாள் miss ஆனா அடுத்த நாள் ரெண்டு சாப்பிடு. ரெண்டு வாரம் கழிச்சு BP check பண்ண வரணும்.",
-      "seconds": 0.26,
+      "seconds": 0.25,
       "units": [
         {
           "id": "t2-restart",
@@ -704,7 +704,7 @@
       "id": "ta-2",
       "lang": "ta-IN",
       "transcript": "புண்ணை ஒரு நாளைக்கு ஒரு தடவை சுத்தமான தண்ணியில கழுவணும், உலர்வா வச்சுக்கணும். வீட்ல வெறும் கால்ல நடக்கலாம். வாரத்துக்கு ஒரு தடவை sweet சாப்பிடலாம், ஆனா தினமும் ராத்திரி கூடாது. புண் கருப்பா ஆனாலோ நாத்தம் வந்தாலோ அன்னைக்கே இங்க வரணும்.",
-      "seconds": 0.34,
+      "seconds": 0.4,
       "units": [
         {
           "id": "t2-wash",
@@ -756,7 +756,7 @@
       "id": "ta-3",
       "lang": "ta-IN",
       "transcript": "தூக்க மாத்திரையை திடீர்னு நிறுத்தாதே. அந்த packet-ஐ வியாழக்கிழமை கொண்டு வா. Bathroom-ல ஒரு light, ஒரு handle போடணும். ஒரு தடவை gas-ஐ மறந்தா புத்தி கெட்டுப் போகுதுன்னு அர்த்தம் இல்ல, ஆனா ஒரு சின்ன memory test பண்ணுவாங்க. குளிக்கும்போது கதவை lock பண்ணாதே.",
-      "seconds": 0.26,
+      "seconds": 0.25,
       "units": [
         {
           "id": "t4-no-sudden-stop",
