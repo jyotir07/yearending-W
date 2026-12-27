@@ -92,12 +92,14 @@ footer { position: sticky; bottom: 0; z-index: 5; background: rgb(11 18 38 / .94
 /* Opening */
 .opening { flex: 1; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; width: 100%; max-width: 1240px; margin: 0 auto; }
 .lines { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1fr); width: 100%; padding-top: 4px; }
-.line { display: grid; justify-items: center; }
+.line { display: grid; justify-items: center; align-content: start; }
 .heard { grid-column: 3; }
 .line { opacity: 0; transition: opacity .7s; text-align: center; }
 .beat-1 .said, .beat-2 .said, .beat-3 .line, .beat-4 .line { opacity: 1; }
 .who { display: block; color: var(--mist); font-size: 1.1rem; }
 .words { display: block; font-size: clamp(2.4rem, .6rem + 3.7vw, 4.4rem); line-height: 1.1; white-space: nowrap; }
+.heard .words { line-height: 1.4; }
+.meaning { color: var(--mist); font-size: 1.25rem; }
 .hole { display: inline-block; position: relative; }
 .beat-2 .hole::after, .beat-3 .hole::after, .beat-4 .hole::after { content: ''; position: absolute; inset: auto 0 .12em; border-bottom: 3px dashed #7484b4; }
 .hole em { display: inline-block; position: relative; z-index: 3; }
