@@ -312,6 +312,10 @@ tbody tr { border-top: 1px solid rgb(23 36 74 / .25); }
 
   .compare, .pair .cards { grid-template-columns: 1fr; }
   .from-dadi .original { order: 0; }
+  /* After a retry the new reply comes first. The old one shrinks to a reminder. */
+  .pair .cards > :last-child { order: -1; }
+  .pair .cards > .reply:first-child { padding: 12px 16px 10px; gap: 6px; }
+  .pair .cards > .reply:first-child blockquote { font-size: 1.1rem; }
   .sheet, .reply { padding: 18px 18px 14px; }
   .ledger { padding: 12px 12px; }
   th, td { padding-inline: 4px; }
@@ -351,6 +355,18 @@ tbody tr { border-top: 1px solid rgb(23 36 74 / .25); }
   .opening .under { min-height: 76px; }
   .opening .you { font-size: 1.7rem; }
   .opening .closing { padding: 4px 0 8px; }
+}
+
+/* Phones held sideways: the button moves up between the two lines, where there is room. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .opening { grid-template-rows: auto auto auto; align-content: start; }
+  .opening .lines { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1fr); }
+  .opening .line, .opening .line.heard { justify-items: center; }
+  .opening .line.heard { grid-column: 3; }
+  .opening .words { font-size: 1.6rem; }
+  .opening > button { grid-area: 1 / 1; align-self: center; z-index: 4; }
+  .opening .stage { grid-row: 2; }
+  .opening .closing { grid-row: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
