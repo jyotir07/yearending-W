@@ -18,6 +18,14 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 
 ## Updates
 
+### 29 December: Shipped
+
+- Shared links now show a picture that explains the idea
+- After a retry on a phone, the new reply comes first and the old one stays below as a reminder
+- The opening works on phones held sideways
+
+Next: testing on real phones and with more people, and a demo video.
+
 ### 28 December: easier on a phone, and harder to fool
 
 - Gave it to a college friend with no explanation. They didn't get stuck, and were surprised that it catches what gets lost between two languages. The opening only showed English, so now what Dadi hears is in Hindi
@@ -25,8 +33,6 @@ Built for the Sarvam Year-End Hackathon 2026. The full design is in [PROJECT.md]
 - The opening fits on small phones and short laptop screens without scrolling
 - Catches made-up facts slipped into a sentence about a real one: 24 of 24, up from 17 of 24 ([details](#how-accurate-is-it))
 - An answer in the wrong language counts once towards the daily limit, not twice
-
-Next: testing on real phones and with more people, and a demo video.
 
 ### 27 December: more languages tested
 
